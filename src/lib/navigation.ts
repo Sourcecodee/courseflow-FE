@@ -6,7 +6,7 @@ export const navigation: Record<Role, { main: NavItem[]; secondary: NavItem[] }>
       { label: 'Dashboard', path: '/dashboard', icon: 'LayoutDashboard' },
       { label: 'Discover', path: '/discover', icon: 'Compass' },
       { label: 'My Learning', path: '/my-learning', icon: 'BookOpen' },
-      { label: 'Assignments', path: '/assignments', icon: 'ClipboardList', badge: '2' },
+      { label: 'Assignments', path: '/assignments', icon: 'ClipboardList' },
       { label: 'Quizzes', path: '/quizzes', icon: 'CircleHelp' },
       { label: 'Certificates', path: '/certificates', icon: 'Award' },
     ],

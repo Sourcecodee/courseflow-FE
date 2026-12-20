@@ -16,7 +16,7 @@ import { Dropdown } from '@/components/ui/Dropdown';
 import { Modal } from '@/components/ui/Modal';
 import { Pagination } from '@/components/ui/Pagination';
 import { SkeletonTable } from '@/components/ui/Skeleton';
-import { formatDate } from '@/lib/utils';
+import { formatDate, maskId } from '@/lib/utils';
 import { roleLabels } from '@/lib/navigation';
 import type { User } from '@/types';
 
@@ -95,7 +95,7 @@ export default function UserManagement() {
           <div className="space-y-5">
             <div className="flex items-center gap-4"><Avatar name={selected.name} color={selected.avatarColor} size="xl" /><div><h3 className="text-lg font-semibold text-slate-900 dark:text-white">{selected.name}</h3><p className="text-sm text-slate-500">{selected.email}</p><div className="mt-2 flex gap-2"><Badge variant="brand"><Shield className="h-3 w-3" /> {roleLabels[selected.role]}</Badge><Badge variant={selected.status === 'active' ? 'success' : 'danger'}>{selected.status}</Badge></div></div></div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800"><p className="text-xs text-slate-400">User ID</p><p className="mt-1 font-mono text-sm text-slate-700 dark:text-slate-300">{selected.id}</p></div>
+              <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800"><p className="text-xs text-slate-400">User ID</p><p className="mt-1 font-mono text-sm text-slate-700 dark:text-slate-300">{maskId(selected.id)}</p></div>
               <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800"><p className="text-xs text-slate-400">Joined</p><p className="mt-1 text-sm text-slate-700 dark:text-slate-300">{formatDate(selected.joinedAt ?? '')}</p></div>
             </div>
             <div className="flex items-center gap-2 rounded-lg bg-slate-50 p-3 text-sm text-slate-500 dark:bg-slate-800/50"><Users className="h-4 w-4" /> Account status: {selected.status}</div>

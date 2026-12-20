@@ -11,7 +11,7 @@ import { Input, Textarea } from '@/components/ui/Input';
 import { Avatar } from '@/components/ui/Avatar';
 import { Badge } from '@/components/ui/Badge';
 import { Tabs } from '@/components/ui/Tabs';
-import { cn } from '@/lib/utils';
+import { cn, maskId } from '@/lib/utils';
 
 function Toggle({ checked, onChange, label, description }: { checked: boolean; onChange: (v: boolean) => void; label: string; description: string }) {
   return (
@@ -73,7 +73,7 @@ export default function Settings() {
               <CardHeader><CardTitle>Account</CardTitle></CardHeader>
               <CardContent className="space-y-3 text-sm">
                 <div className="flex justify-between"><span className="text-slate-500">Role</span><Badge variant="brand">{user.role}</Badge></div>
-                <div className="flex justify-between"><span className="text-slate-500">User ID</span><span className="font-mono text-xs text-slate-700 dark:text-slate-300">{user.id}</span></div>
+                <div className="flex justify-between"><span className="text-slate-500">User ID</span><span className="font-mono text-xs text-slate-700 dark:text-slate-300">{maskId(user.id)}</span></div>
                 <div className="flex justify-between"><span className="text-slate-500">Joined</span><span className="text-slate-700 dark:text-slate-300">{user.joinedAt}</span></div>
                 <div className="flex justify-between"><span className="text-slate-500">Status</span><Badge variant="success" dot>{user.status ?? 'active'}</Badge></div>
               </CardContent>

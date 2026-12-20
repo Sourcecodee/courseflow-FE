@@ -19,10 +19,11 @@ interface DropdownProps {
   align?: 'left' | 'right';
   width?: string;
   label?: string;
+  header?: ReactNode;
   className?: string;
 }
 
-export function Dropdown({ trigger, items, align = 'right', width = 'min-w-52', label, className }: DropdownProps) {
+export function Dropdown({ trigger, items, align = 'right', width = 'min-w-52', label, header, className }: DropdownProps) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -95,6 +96,7 @@ export function Dropdown({ trigger, items, align = 'right', width = 'min-w-52', 
             align === 'right' ? 'right-0' : 'left-0',
           )}
         >
+          {header && <div className="border-b border-slate-100 px-3 pb-2.5 pt-2 dark:border-slate-800">{header}</div>}
           {label && <p className="px-3 pb-1.5 pt-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">{label}</p>}
           {items.map((item, index) => {
             if (item.separatorOnly) return <div key={index} className="my-1.5 border-t border-slate-100 dark:border-slate-800" />;

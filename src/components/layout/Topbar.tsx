@@ -78,8 +78,16 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
               <span className="hidden text-sm font-medium text-slate-700 sm:block dark:text-slate-200">{user.name.split(' ')[0]}</span>
             </button>
           }
+          header={
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">{user.name}</p>
+                <p className="truncate text-xs text-slate-400">{user.email}</p>
+              </div>
+              <Badge variant="brand" className="shrink-0 px-2 py-0.5 text-[10px] capitalize">{roleLabels[user.role]}</Badge>
+            </div>
+          }
           items={[
-            { label: roleLabels[user.role], icon: <Badge variant="brand" className="px-1.5 py-0 text-[10px]">{user.role}</Badge> },
             { label: 'My profile', icon: <UserIcon className="h-4 w-4" />, onClick: () => navigate('/profile') },
             { label: 'Settings', icon: <Settings className="h-4 w-4" />, onClick: () => navigate('/settings') },
             { label: 'Sign out', icon: <LogOut className="h-4 w-4" />, danger: true, divider: true, onClick: () => { void logout(); } },

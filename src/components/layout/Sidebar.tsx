@@ -30,7 +30,6 @@ function NavSection({ items, label }: { items: typeof navigation[Role]['main']; 
               <>
                 <Icon className={cn('h-[18px] w-[18px] shrink-0', isActive ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200')} />
                 <span className="flex-1">{item.label}</span>
-                {item.badge && <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-600 px-1 text-[10px] font-semibold text-white">{item.badge}</span>}
                 {isActive && <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />}
               </>
             )}

@@ -26,6 +26,12 @@ export function timeAgo(timestamp: string): string {
   return formatDate(timestamp);
 }
 
+/** Show only the outer characters of an identifier. */
+export function maskId(id: string): string {
+  if (id.length <= 8) return '••••••••';
+  return `${id.slice(0, 4)}••••${id.slice(-4)}`;
+}
+
 export function initials(name: string): string {
   return name
     .split(' ')
