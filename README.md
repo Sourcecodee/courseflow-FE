@@ -36,3 +36,4 @@ The dashboard and navigation adapt to the signed-in user's role (`student`, `ins
 - `npm run build` — type-check and production build
 - `npm run preview` — serve the production build
 - `npm run typecheck` — TypeScript only
+# courseflow-FE
