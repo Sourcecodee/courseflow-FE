@@ -74,7 +74,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         <NavSection items={nav.secondary} label="Preferences" />
       </nav>
 
-      <div className="m-4 rounded-xl bg-gradient-to-br from-brand-50 to-clay-50 p-4 dark:from-brand-950/50 dark:to-clay-950/20">
+      <div className="m-4 rounded-xl bg-brand-50 p-4 dark:bg-brand-950/50">
         <div className="flex items-center gap-2 text-brand-700 dark:text-brand-300">
           <Sparkles className="h-4 w-4" />
           <span className="text-xs font-semibold">Pro tip</span>

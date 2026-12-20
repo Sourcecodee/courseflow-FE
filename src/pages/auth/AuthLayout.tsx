@@ -4,10 +4,10 @@ import { GraduationCap } from '@/components/icons';
 
 export function AuthLayout({ title, subtitle, children, footer }: { title: string; subtitle: string; children: ReactNode; footer?: ReactNode }) {
   return (
-    <div className="h-screen overflow-hidden bg-[#F7E6D6] dark:bg-[#221C17]">
+    <div className="h-screen overflow-hidden bg-[#F3E0CC] dark:bg-[#1E1915]">
       <div className="grid h-full w-full md:grid-cols-[1fr_1fr]">
         {/* Editorial panel */}
-        <div className="relative hidden flex-col justify-between overflow-hidden border-r border-[#D9AB88] bg-[#E9C6A8] px-10 py-9 md:flex xl:px-14 dark:border-[#4A382C] dark:bg-[#38291F]">
+        <div className="relative hidden flex-col justify-between overflow-hidden border-r border-[#C28F63] bg-[#D9A87C] px-10 py-9 md:flex xl:px-14 dark:border-[#3A2B21] dark:bg-[#2E2119]">
           <div className="absolute -left-24 top-1/3 h-72 w-72 rounded-full border border-white/30" />
           <div className="absolute -right-16 bottom-10 h-56 w-56 rounded-full border border-white/30" />
 
@@ -36,14 +36,14 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
             </p>
           </div>
 
-          <div className="relative flex items-center justify-between border-t border-[#D9AB88] pt-4 text-[11px] text-[#6E5746] dark:border-[#4A382C] dark:text-slate-400">
+          <div className="relative flex items-center justify-between border-t border-[#C28F63] pt-4 text-[11px] text-[#6E5746] dark:border-[#4A382C] dark:text-slate-400">
             <span>01 / 04 — Member access</span>
             <span>Made for curious minds</span>
           </div>
         </div>
 
         {/* Form panel — plain, quiet, sized to the viewport */}
-        <div className="flex h-full min-h-0 flex-col justify-center bg-white px-7 py-9 md:px-10 xl:px-14 dark:bg-[#29221C]">
+        <div className="flex h-full min-h-0 flex-col justify-center bg-[#FDF7EF] px-7 py-9 md:px-10 xl:px-14 dark:bg-[#262019]">
           <div className="mb-8 flex items-center justify-between md:hidden">
             <Link to="/login" className="flex items-center gap-2">
               <span className="flex h-8 w-8 items-center justify-center rounded-full border border-brand-600 text-brand-600"><GraduationCap className="h-4 w-4" /></span>

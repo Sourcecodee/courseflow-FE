@@ -17,12 +17,12 @@ import { cn } from '@/lib/utils';
 import type { Course, Lesson, Section } from '@/types';
 
 const gradients = [
-  'linear-gradient(135deg, #EC6136 0%, #D98A1E 45%, #EFA62E 100%)',
-  'linear-gradient(135deg, #db2777 0%, #D98A1E 55%, #f472b6 100%)',
-  'linear-gradient(135deg, #7c3aed 0%, #7FAF72 55%, #a78bfa 100%)',
-  'linear-gradient(135deg, #ea580c 0%, #f97316 55%, #fb923c 100%)',
-  'linear-gradient(135deg, #0f766e 0%, #7FAF72 55%, #2dd4bf 100%)',
-  'linear-gradient(135deg, #0369a1 0%, #0284c7 55%, #38bdf8 100%)',
+  '#EC6136',
+  '#EFA62E',
+  '#F7BE4F',
+  '#6FA98D',
+  '#57968D',
+  '#D96043',
 ];
 
 const emptyCourse: Course = {

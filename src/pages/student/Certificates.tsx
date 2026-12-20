@@ -25,7 +25,7 @@ export default function Certificates() {
     <div className="space-y-6">
       <PageHeader title="My certificates" description="Celebrate your achievements and share what you've learned." actions={<Badge variant="success" className="px-3 py-1.5"><Award className="h-3.5 w-3.5" /> {certificates.length} earned</Badge>} />
 
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-800 to-brand-600 p-7 text-white">
+      <div className="relative overflow-hidden rounded-2xl bg-brand-700 p-7 text-white">
         <Sparkles className="absolute -right-6 -top-6 h-40 w-40 text-white/10" />
         <div className="relative"><span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur-sm"><Medal className="h-3.5 w-3.5" /> Keep learning, keep growing</span><h2 className="mt-3 text-2xl font-semibold">Your achievements, all in one place</h2><p className="mt-2 max-w-xl text-sm text-white/75">Every certificate represents hours of dedication. Download them, add them to your résumé, or share your success with the world.</p></div>
       </div>
@@ -38,7 +38,7 @@ export default function Certificates() {
             const course = courses.find((c) => c.id === cert.courseId);
             return (
               <div key={cert.id} className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-1 shadow-card transition-shadow hover:shadow-card-hover dark:border-slate-800 dark:bg-slate-900">
-                <div className="relative overflow-hidden rounded-xl border-2 border-dashed border-brand-200 bg-gradient-to-br from-slate-50 to-brand-50/50 p-6 dark:border-brand-900/60 dark:from-slate-900 dark:to-brand-950/20">
+                <div className="relative overflow-hidden rounded-xl border-2 border-dashed border-brand-200 bg-brand-50/50 p-6 dark:border-brand-900/60 dark:from-slate-900 dark:to-brand-950/20">
                   <div className="absolute inset-3 rounded-lg border border-brand-100 dark:border-brand-900/40" />
                   <div className="relative text-center">
                     <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg"><Award className="h-7 w-7" /></div>

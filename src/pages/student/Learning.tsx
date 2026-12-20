@@ -86,7 +86,7 @@ export default function Learning() {
         <div className="min-w-0 space-y-5">
           {/* Video player */}
           <div className="group relative aspect-video overflow-hidden rounded-2xl bg-slate-950 shadow-card-hover">
-            <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ background: `radial-gradient(ellipse at 50% 40%, ${course.gradient.split(',')[1]?.replace(')', '') || '#EC6136'}, #57968D 70%)` }}>
+            <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ background: course.gradient }}>
               <Icon className="h-28 w-28 text-white/10" strokeWidth={0.7} />
               <div className="relative z-10 text-center">
                 <p className="text-xs font-medium uppercase tracking-widest text-white/50">Now playing</p>
@@ -101,7 +101,7 @@ export default function Learning() {
             </div>
 
             {/* Controls */}
-            <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent px-4 pb-3 pt-10">
+            <div className="absolute inset-x-0 bottom-0 z-20 bg-slate-950/75 px-4 pb-3 pt-10">
               <div className="mb-2 h-1 w-full cursor-pointer rounded-full bg-white/20" onClick={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect();
                 setTime(Math.round(((e.clientX - rect.left) / rect.width) * TOTAL_SECONDS));

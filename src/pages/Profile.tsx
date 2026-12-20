@@ -41,7 +41,7 @@ export default function Profile() {
       <PageHeader title="My profile" description="Your public learning identity." actions={<Link to="/settings"><Button variant="outline" leftIcon={<Settings className="h-4 w-4" />}>Settings</Button></Link>} />
 
       <Card className="overflow-hidden">
-        <div className="h-32 sm:h-40" style={{ background: 'linear-gradient(135deg, #EC6136, #F2A65A, #FFD98A)' }}>
+        <div className="h-32 sm:h-40" style={{ background: '#D98A1E' }}>
         </div>
         <div className="relative px-6 pb-6">
           <div className="-mt-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
