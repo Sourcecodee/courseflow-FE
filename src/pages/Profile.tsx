@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Settings, BookOpen, Award, Star, MapPin, CalendarDays, Mail, GraduationCap, Edit3, Check } from 'lucide-react';
+import { Settings, BookOpen, Award, Clock, MapPin, CalendarDays, Mail, GraduationCap, Edit3, Check } from '@/components/icons';
 import { useAuth } from '@/context/AuthContext';
 import { useEnrollments, useCertificates } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
@@ -41,8 +41,7 @@ export default function Profile() {
       <PageHeader title="My profile" description="Your public learning identity." actions={<Link to="/settings"><Button variant="outline" leftIcon={<Settings className="h-4 w-4" />}>Settings</Button></Link>} />
 
       <Card className="overflow-hidden">
-        <div className="h-32 sm:h-40" style={{ background: 'linear-gradient(135deg, #4f46e5, #6366f1, #818cf8)' }}>
-          <div className="h-full w-full opacity-15" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
+        <div className="h-32 sm:h-40" style={{ background: 'linear-gradient(135deg, #EC6136, #F2A65A, #FFD98A)' }}>
         </div>
         <div className="relative px-6 pb-6">
           <div className="-mt-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -67,7 +66,7 @@ export default function Profile() {
       <div className="grid gap-4 sm:grid-cols-4">
         <Card className="p-5"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/50 dark:text-brand-400"><BookOpen className="h-5 w-5" /></span><div><p className="text-xl font-semibold text-slate-900 dark:text-white">{enrollments.length}</p><p className="text-xs text-slate-500">Courses enrolled</p></div></div></Card>
         <Card className="p-5"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400"><Award className="h-5 w-5" /></span><div><p className="text-xl font-semibold text-slate-900 dark:text-white">{certificates.length}</p><p className="text-xs text-slate-500">Certificates</p></div></div></Card>
-        <Card className="p-5"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400"><Star className="h-5 w-5" /></span><div><p className="text-xl font-semibold text-slate-900 dark:text-white">7</p><p className="text-xs text-slate-500">Day streak</p></div></div></Card>
+        <Card className="p-5"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400"><Clock className="h-5 w-5" /></span><div><p className="text-xl font-semibold text-slate-900 dark:text-white">42h</p><p className="text-xs text-slate-500">Hours learned</p></div></div></Card>
         <Card className="p-5"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-600 dark:bg-sky-950/50 dark:text-sky-400"><GraduationCap className="h-5 w-5" /></span><div><p className="text-xl font-semibold text-slate-900 dark:text-white">{avgProgress}%</p><p className="text-xs text-slate-500">Avg. progress</p></div></div></Card>
       </div>
 

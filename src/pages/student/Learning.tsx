@@ -4,7 +4,7 @@ import {
   ArrowLeft, Play, Pause, SkipBack, SkipForward, Volume2, VolumeX, Settings, Maximize,
   CheckCircle2, Circle, FileText, Download, ChevronLeft, ChevronRight,
   Clock, MessageSquare, StickyNote, ListVideo, Award, Lock, Check,
-} from 'lucide-react';
+} from '@/components/icons';
 import { useCourse } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { getCourseIcon } from '@/lib/icons';
@@ -86,8 +86,7 @@ export default function Learning() {
         <div className="min-w-0 space-y-5">
           {/* Video player */}
           <div className="group relative aspect-video overflow-hidden rounded-2xl bg-slate-950 shadow-card-hover">
-            <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ background: `radial-gradient(ellipse at 50% 40%, ${course.gradient.split(',')[1]?.replace(')', '') || '#4f46e5'}, #0f172a 70%)` }}>
-              <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '26px 26px' }} />
+            <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ background: `radial-gradient(ellipse at 50% 40%, ${course.gradient.split(',')[1]?.replace(')', '') || '#EC6136'}, #57968D 70%)` }}>
               <Icon className="h-28 w-28 text-white/10" strokeWidth={0.7} />
               <div className="relative z-10 text-center">
                 <p className="text-xs font-medium uppercase tracking-widest text-white/50">Now playing</p>
@@ -174,8 +173,8 @@ export default function Learning() {
               {tab === 'discussion' && (
                 <div className="space-y-4">
                   {[
-                    { name: 'Priya Sharma', color: '#ec4899', text: 'This explanation finally made it click for me. Thank you!' },
-                    { name: 'Marcus Lee', color: '#14b8a6', text: 'Is there a recommended way to handle edge cases here?' },
+                    { name: 'Priya Sharma', color: '#D98A1E', text: 'This explanation finally made it click for me. Thank you!' },
+                    { name: 'Marcus Lee', color: '#7FAF72', text: 'Is there a recommended way to handle edge cases here?' },
                   ].map((c) => (
                     <div key={c.name} className="flex gap-3">
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white" style={{ background: c.color }}>{c.name.split(' ').map((n) => n[0]).join('')}</span>

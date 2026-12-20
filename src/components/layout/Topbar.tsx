@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Bell, Menu, Moon, Search, Sun, LogOut, User as UserIcon, Settings, ChevronDown } from 'lucide-react';
+import { Bell, Menu, Moon, Search, Sun, LogOut, User as UserIcon, Settings, ChevronDown } from '@/components/icons';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { Avatar } from '@/components/ui/Avatar';

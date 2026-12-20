@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Lock, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { Lock, AlertCircle, CheckCircle2 } from '@/components/icons';
 import { AuthLayout } from './AuthLayout';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
-import { authApi } from '@/lib/api';
+import { authService } from '@/lib/auth';
 import { useNotifications } from '@/context/NotificationContext';
 
 export default function ResetPassword() {
@@ -27,7 +27,7 @@ export default function ResetPassword() {
     setError('');
     setLoading(true);
     try {
-      const result = await authApi.resetPassword(token, password);
+      const result = await authService.resetPassword(token, password);
       success('Password updated', result.message || 'You can now sign in with your new password.');
       navigate('/login');
     } catch (err) {

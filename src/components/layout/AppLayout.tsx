@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { X } from 'lucide-react';
+import { X } from '@/components/icons';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 

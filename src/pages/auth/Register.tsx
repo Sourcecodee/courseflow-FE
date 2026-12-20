@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Mail, Lock, User as UserIcon, ArrowRight, AlertCircle } from 'lucide-react';
+import { Mail, Lock, User as UserIcon, ArrowRight, AlertCircle } from '@/components/icons';
 import { AuthLayout } from './AuthLayout';
 import { Input, Select, Checkbox } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';

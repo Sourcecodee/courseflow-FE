@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -18,23 +18,39 @@
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+    @apply bg-[#FFFAF1] text-slate-900 antialiased dark:bg-[#26231D] dark:text-slate-100;
     font-feature-settings: 'cv11', 'ss01';
-    font-variation-settings: 'opsz' 32;
   }
 
   ::selection {
     @apply bg-brand-200 text-brand-900 dark:bg-brand-800 dark:text-brand-50;
+  }
+
+  /* Warm paper grain, barely visible. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: radial-gradient(rgba(90, 76, 52, 0.09) 0.6px, transparent 0.6px);
+    background-size: 5px 5px;
+  }
+
+  body > * {
+    position: relative;
+    z-index: 1;
   }
 }
 
 @layer utilities {
   .scrollbar-thin {
     scrollbar-width: thin;
-    scrollbar-color: rgb(203 213 225) transparent;
+    scrollbar-color: rgb(213 205 187) transparent;
   }
   .dark .scrollbar-thin {
-    scrollbar-color: rgb(51 65 85) transparent;
+    scrollbar-color: rgb(75 69 59) transparent;
   }
   .scrollbar-thin::-webkit-scrollbar {
     width: 6px;
@@ -50,9 +66,11 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+  .display-title {
+    @apply font-display font-semibold tracking-[-0.035em];
+  }
 }
 
-/* Fade transition for route changes */
 .page-enter {
   animation: fade-in 0.35s ease-out both;
 }

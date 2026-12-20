@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { User, Bell, Palette, Shield, Trash2, Sun, Moon, Monitor, Mail, Lock, KeyRound, Check, Camera } from 'lucide-react';
+import { User, Bell, Palette, Shield, Trash2, Sun, Moon, Monitor, Mail, Lock, KeyRound, Check, Camera } from '@/components/icons';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { useNotifications } from '@/context/NotificationContext';

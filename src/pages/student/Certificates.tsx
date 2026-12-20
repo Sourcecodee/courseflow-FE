@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Award, Download, Share2, CheckCircle2, ExternalLink, Medal, Sparkles } from 'lucide-react';
+import { Award, Download, Share2, CheckCircle2, ExternalLink, Medal, Sparkles } from '@/components/icons';
 import { useCertificates, useCourses } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -25,8 +25,7 @@ export default function Certificates() {
     <div className="space-y-6">
       <PageHeader title="My certificates" description="Celebrate your achievements and share what you've learned." actions={<Badge variant="success" className="px-3 py-1.5"><Award className="h-3.5 w-3.5" /> {certificates.length} earned</Badge>} />
 
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-700 p-7 text-white">
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-800 to-brand-600 p-7 text-white">
         <Sparkles className="absolute -right-6 -top-6 h-40 w-40 text-white/10" />
         <div className="relative"><span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur-sm"><Medal className="h-3.5 w-3.5" /> Keep learning, keep growing</span><h2 className="mt-3 text-2xl font-semibold">Your achievements, all in one place</h2><p className="mt-2 max-w-xl text-sm text-white/75">Every certificate represents hours of dedication. Download them, add them to your résumé, or share your success with the world.</p></div>
       </div>

@@ -5,7 +5,7 @@ const W = 600;
 const H = 200;
 const PAD = 12;
 
-export function LineChart({ data, color = '#4f46e5', height = 200 }: { data: AnalyticsPoint[]; color?: string; height?: number }) {
+export function LineChart({ data, color = '#EC6136', height = 200 }: { data: AnalyticsPoint[]; color?: string; height?: number }) {
   const [hover, setHover] = useState<number | null>(null);
   const max = Math.max(...data.map((d) => d.value)) * 1.1 || 1;
   const min = 0;
@@ -43,7 +43,7 @@ export function LineChart({ data, color = '#4f46e5', height = 200 }: { data: Ana
             />
             {hover === i && (
               <g>
-                <rect x={Math.min(Math.max(p.x - 42, 0), W - 84)} y={Math.max(p.y - 38, 0)} width="84" height="26" rx="6" fill="#0f172a" />
+                <rect x={Math.min(Math.max(p.x - 42, 0), W - 84)} y={Math.max(p.y - 38, 0)} width="84" height="26" rx="6" fill="#57968D" />
                 <text x={Math.min(Math.max(p.x, 42), W - 42)} y={Math.max(p.y - 21, 17)} fill="white" fontSize="11" textAnchor="middle" fontWeight="600">
                   {p.label}: {p.value.toLocaleString()}
                 </text>
@@ -59,7 +59,7 @@ export function LineChart({ data, color = '#4f46e5', height = 200 }: { data: Ana
   );
 }
 
-export function BarChart({ data, color = '#6366f1', height = 200 }: { data: AnalyticsPoint[]; color?: string; height?: number }) {
+export function BarChart({ data, color = '#D98A1E', height = 200 }: { data: AnalyticsPoint[]; color?: string; height?: number }) {
   const max = Math.max(...data.map((d) => d.value)) * 1.15 || 1;
   return (
     <div className="flex w-full items-end gap-2" style={{ height }}>

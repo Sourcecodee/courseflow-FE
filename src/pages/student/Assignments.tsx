@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ClipboardList, CalendarDays, Clock, CheckCircle2, AlertCircle, Send, Eye, Trophy } from 'lucide-react';
+import { ClipboardList, CalendarDays, Clock, CheckCircle2, AlertCircle, Send, Eye, Trophy } from '@/components/icons';
 import { useAssignments, useCourses } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';

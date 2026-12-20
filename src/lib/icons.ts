@@ -2,7 +2,7 @@ import {
   Box, BriefcaseBusiness, Braces, Camera, ChartNoAxesCombined, Cloud, Code2,
   GraduationCap, Megaphone, Palette, PenLine, Sparkles, BrainCircuit,
   type LucideIcon,
-} from 'lucide-react';
+} from '@/components/icons';
 
 export const courseIcons: Record<string, LucideIcon> = {
   code: Code2,

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, Clock, ClipboardList, Award, ArrowRight, PlayCircle, ChevronRight, Flame, CalendarDays } from 'lucide-react';
+import { BookOpen, Clock, ClipboardList, Award, ArrowRight, PlayCircle, ChevronRight, CalendarDays } from '@/components/icons';
 import { useAuth } from '@/context/AuthContext';
 import { useCourses, useEnrollments, useAssignments, useCertificates } from '@/lib/hooks';
 import { StatCard } from '@/components/ui/StatCard';
@@ -18,7 +18,6 @@ function ContinueCard({ enrollment, course }: { enrollment: Enrollment; course: 
   return (
     <Link to={`/learn/${course.id}`} className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card transition-all hover:shadow-card-hover dark:border-slate-800 dark:bg-slate-900">
       <div className="relative h-28" style={{ background: course.gradient }}>
-        <div className="absolute inset-0 opacity-15" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '16px 16px' }} />
         <span className="absolute inset-0 flex items-center justify-center">
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/25 text-white backdrop-blur-sm transition-transform group-hover:scale-110"><PlayCircle className="h-6 w-6" /></span>
         </span>
@@ -62,12 +61,8 @@ export default function StudentDashboard() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-sm font-medium text-brand-600 dark:text-brand-400">Your learning space</p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">Good morning, {user?.name.split(' ')[0]} 👋</h1>
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">Good morning, {user?.name.split(' ')[0]}</h1>
           <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">You're making great progress. Keep the momentum going!</p>
-        </div>
-        <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-card dark:border-slate-800 dark:bg-slate-900">
-          <Flame className="h-5 w-5 text-orange-500" />
-          <div><p className="text-sm font-semibold text-slate-900 dark:text-white">7 day streak</p><p className="text-xs text-slate-400">Personal best: 12 days</p></div>
         </div>
       </div>
 
@@ -95,7 +90,7 @@ export default function StudentDashboard() {
             <div><CardTitle>Learning activity</CardTitle><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Hours spent learning this week</p></div>
             <Badge variant="success" dot>On track</Badge>
           </CardHeader>
-          <CardContent><BarChart data={weeklyActivity} color="#6366f1" height={200} /></CardContent>
+          <CardContent><BarChart data={weeklyActivity} color="#D98A1E" height={200} /></CardContent>
         </Card>
 
         <Card>
@@ -111,7 +106,7 @@ export default function StudentDashboard() {
                 <ChevronRight className="mt-1 h-4 w-4 text-slate-300" />
               </Link>
             ))}
-            {pending.length === 0 && <p className="py-8 text-center text-sm text-slate-400">All caught up! 🎉</p>}
+            {pending.length === 0 && <p className="py-8 text-center text-sm text-slate-400">All caught up</p>}
           </CardContent>
         </Card>
       </div>

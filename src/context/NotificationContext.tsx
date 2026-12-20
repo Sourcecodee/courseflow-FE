@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
-import { AlertCircle, CheckCircle2, Info, X, AlertTriangle } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Info, X, AlertTriangle } from '@/components/icons';
 import type { Notification } from '@/types';
 
 interface NotificationContextValue {

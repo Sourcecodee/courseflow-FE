@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Clock, Users, BarChart3, Globe2, PlayCircle, Check, ChevronDown, Award, Infinity, Smartphone, BookOpen, FileText, Share2, Heart, Lock } from 'lucide-react';
+import { ArrowLeft, Clock, Users, BarChart3, Globe2, PlayCircle, Check, ChevronDown, Award, Infinity, Smartphone, BookOpen, FileText, Share2, Heart, Lock } from '@/components/icons';
 import { useCourse, useCourses } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { getCourseIcon } from '@/lib/icons';
@@ -18,9 +18,9 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { ErrorState } from '@/components/common/ErrorState';
 
 const mockReviews = [
-  { name: 'Priya Sharma', color: '#ec4899', date: 'Feb 12, 2025', rating: 5, text: 'Absolutely fantastic course. The explanations are clear and the projects are genuinely useful. Highly recommended!' },
-  { name: 'Marcus Lee', color: '#14b8a6', date: 'Feb 08, 2025', rating: 5, text: 'Well structured and easy to follow. I went from zero to building my own app in a couple of weeks.' },
-  { name: 'Emily Carter', color: '#f59e0b', date: 'Jan 30, 2025', rating: 4, text: 'Great content and a very knowledgeable instructor. Would love more advanced examples in the later sections.' },
+  { name: 'Priya Sharma', color: '#D98A1E', date: 'Feb 12, 2025', rating: 5, text: 'Absolutely fantastic course. The explanations are clear and the projects are genuinely useful. Highly recommended!' },
+  { name: 'Marcus Lee', color: '#7FAF72', date: 'Feb 08, 2025', rating: 5, text: 'Well structured and easy to follow. I went from zero to building my own app in a couple of weeks.' },
+  { name: 'Emily Carter', color: '#E88A6C', date: 'Jan 30, 2025', rating: 4, text: 'Great content and a very knowledgeable instructor. Would love more advanced examples in the later sections.' },
 ];
 
 export default function CourseDetails() {
@@ -51,7 +51,6 @@ export default function CourseDetails() {
 
       {/* Hero */}
       <div className="relative overflow-hidden rounded-2xl" style={{ background: course.gradient }}>
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '22px 22px' }} />
         <Icon className="absolute -right-10 -top-12 h-72 w-72 text-white/10" strokeWidth={0.8} />
         <div className="relative p-6 text-white sm:p-10">
           <div className="flex flex-wrap items-center gap-2">

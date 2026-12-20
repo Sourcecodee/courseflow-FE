@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, MoreHorizontal, UserX, UserCheck, Mail, Shield, Users, Download, Eye } from 'lucide-react';
+import { Search, MoreHorizontal, UserX, UserCheck, Mail, Shield, Users, Download, Eye } from '@/components/icons';
 import { useUsers } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';

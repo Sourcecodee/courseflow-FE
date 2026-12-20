@@ -1,45 +1,63 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { GraduationCap } from 'lucide-react';
+import { GraduationCap } from '@/components/icons';
 
 export function AuthLayout({ title, subtitle, children, footer }: { title: string; subtitle: string; children: ReactNode; footer?: ReactNode }) {
   return (
-    <div className="flex min-h-screen bg-white dark:bg-slate-950">
-      {/* Brand panel */}
-      <div className="relative hidden w-[46%] flex-col justify-between overflow-hidden bg-brand-600 p-12 text-white lg:flex">
-        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at 80% 0%, rgba(255,255,255,0.18), transparent 55%)' }} />
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+    <div className="h-screen overflow-hidden bg-[#F7E6D6] dark:bg-[#221C17]">
+      <div className="grid h-full w-full md:grid-cols-[1fr_1fr]">
+        {/* Editorial panel */}
+        <div className="relative hidden flex-col justify-between overflow-hidden border-r border-[#D9AB88] bg-[#E9C6A8] px-10 py-9 md:flex xl:px-14 dark:border-[#4A382C] dark:bg-[#38291F]">
+          <div className="absolute -left-24 top-1/3 h-72 w-72 rounded-full border border-white/30" />
+          <div className="absolute -right-16 bottom-10 h-56 w-56 rounded-full border border-white/30" />
 
-        <Link to="/login" className="relative flex items-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
-            <GraduationCap className="h-6 w-6" />
-          </span>
-          <span className="text-xl font-bold tracking-tight">CourseFlow</span>
-        </Link>
+          <div className="relative flex items-center justify-between">
+            <Link to="/login" className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-600 text-brand-600 dark:text-brand-300"><GraduationCap className="h-5 w-5" /></span>
+              <span className="text-base font-semibold tracking-tight">CourseFlow</span>
+            </Link>
+            <span className="text-[10px] font-medium uppercase tracking-[0.28em] text-[#6E5746] dark:text-slate-400">Learning system</span>
+          </div>
 
-        <div className="relative max-w-md">
-          <h2 className="text-4xl font-semibold leading-tight tracking-tight">Learn without limits.</h2>
-          <p className="mt-4 text-base leading-relaxed text-white/75">
-            A calm, focused space for courses, lessons and progress — built for people who want to keep growing.
-          </p>
+          <div className="relative max-w-lg pb-2">
+            <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-brand-700 dark:text-brand-300">A quieter way to grow</p>
+            <h2 className="display-title mt-4 text-[3.4rem] leading-[1.03] text-slate-900 xl:text-[3.9rem] xl:leading-[1.03] dark:text-slate-50">
+              Small steps,<br />
+              <span className="italic text-brand-700 dark:text-brand-300">real</span>{' '}
+              <span className="relative inline-block">
+                mastery
+                <svg className="absolute -bottom-2 left-0 w-full" height="8" viewBox="0 0 200 8" fill="none" preserveAspectRatio="none">
+                  <path d="M2 5.5C48 2.5 142 2 198 4.5" stroke="#B86D15" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              </span>.
+            </h2>
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-[#5B4636] dark:text-slate-300">
+              Courses, lessons and progress, kept in one calm place. Come back whenever you're ready — your work will be here.
+            </p>
+          </div>
+
+          <div className="relative flex items-center justify-between border-t border-[#D9AB88] pt-4 text-[11px] text-[#6E5746] dark:border-[#4A382C] dark:text-slate-400">
+            <span>01 / 04 — Member access</span>
+            <span>Made for curious minds</span>
+          </div>
         </div>
 
-        <p className="relative text-xs text-white/50">Trusted by 12,000+ learners worldwide</p>
-      </div>
+        {/* Form panel — plain, quiet, sized to the viewport */}
+        <div className="flex h-full min-h-0 flex-col justify-center bg-white px-7 py-9 md:px-10 xl:px-14 dark:bg-[#29221C]">
+          <div className="mb-8 flex items-center justify-between md:hidden">
+            <Link to="/login" className="flex items-center gap-2">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-brand-600 text-brand-600"><GraduationCap className="h-4 w-4" /></span>
+              <span className="text-sm font-semibold tracking-tight">CourseFlow</span>
+            </Link>
+          </div>
 
-      {/* Form panel */}
-      <div className="flex flex-1 flex-col px-6 py-10 sm:px-12 lg:px-16">
-        <div className="flex items-center gap-2.5 lg:hidden">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white"><GraduationCap className="h-5 w-5" /></span>
-          <Link to="/login" className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">Course<span className="text-brand-600">Flow</span></Link>
+          <div className="scrollbar-thin mx-auto flex w-full max-w-[340px] min-h-0 flex-1 flex-col justify-center overflow-y-auto">
+            <h1 className="display-title text-[2.15rem] leading-tight text-slate-900 dark:text-slate-50">{title}</h1>
+            <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{subtitle}</p>
+            <div className="mt-8">{children}</div>
+            {footer && <div className="mt-6 text-sm text-slate-500 dark:text-slate-400">{footer}</div>}
+          </div>
         </div>
-        <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">{title}</h1>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{subtitle}</p>
-          <div className="mt-8">{children}</div>
-          {footer && <div className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">{footer}</div>}
-        </div>
-        <p className="text-center text-xs text-slate-400">© 2026 CourseFlow. All rights reserved.</p>
       </div>
     </div>
   );

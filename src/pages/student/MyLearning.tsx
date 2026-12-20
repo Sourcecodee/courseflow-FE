@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, PlayCircle, Clock, BookOpen, Award, ArrowRight, SlidersHorizontal } from 'lucide-react';
+import { Search, PlayCircle, Clock, BookOpen, Award, ArrowRight, SlidersHorizontal } from '@/components/icons';
 import { useCourses, useEnrollments } from '@/lib/hooks';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';

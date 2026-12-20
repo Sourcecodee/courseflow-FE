@@ -16,7 +16,7 @@ const sizes = {
   xl: 'h-16 w-16 text-xl',
 };
 
-export function Avatar({ name, color = '#6366f1', size = 'md', className, ring }: AvatarProps) {
+export function Avatar({ name, color = '#D98A1E', size = 'md', className, ring }: AvatarProps) {
   return (
     <span
       className={cn(

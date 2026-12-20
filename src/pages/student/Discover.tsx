@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, Grid2X2, List, X, Sparkles } from 'lucide-react';
+import { Search, SlidersHorizontal, Grid2X2, List, X, Sparkles } from '@/components/icons';
 import { useCourses } from '@/lib/hooks';
 import { categories } from '@/data/mockData';
 import { PageHeader } from '@/components/common/PageHeader';

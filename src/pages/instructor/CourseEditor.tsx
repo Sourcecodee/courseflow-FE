@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Plus, Trash2, GripVertical, Save, Eye, CircleHelp, FileText, PlayCircle, Check, ArrowRight } from 'lucide-react';
+import { ArrowLeft, Plus, Trash2, GripVertical, Save, Eye, CircleHelp, FileText, PlayCircle, Check, ArrowRight } from '@/components/icons';
 import { useCourse } from '@/lib/hooks';
 import { api } from '@/lib/mockApi';
 import { useNotifications } from '@/context/NotificationContext';
@@ -17,11 +17,11 @@ import { cn } from '@/lib/utils';
 import type { Course, Lesson, Section } from '@/types';
 
 const gradients = [
-  'linear-gradient(135deg, #4f46e5 0%, #6366f1 45%, #818cf8 100%)',
-  'linear-gradient(135deg, #db2777 0%, #ec4899 55%, #f472b6 100%)',
-  'linear-gradient(135deg, #7c3aed 0%, #8b5cf6 55%, #a78bfa 100%)',
+  'linear-gradient(135deg, #EC6136 0%, #D98A1E 45%, #EFA62E 100%)',
+  'linear-gradient(135deg, #db2777 0%, #D98A1E 55%, #f472b6 100%)',
+  'linear-gradient(135deg, #7c3aed 0%, #7FAF72 55%, #a78bfa 100%)',
   'linear-gradient(135deg, #ea580c 0%, #f97316 55%, #fb923c 100%)',
-  'linear-gradient(135deg, #0f766e 0%, #14b8a6 55%, #2dd4bf 100%)',
+  'linear-gradient(135deg, #0f766e 0%, #7FAF72 55%, #2dd4bf 100%)',
   'linear-gradient(135deg, #0369a1 0%, #0284c7 55%, #38bdf8 100%)',
 ];
 
@@ -30,7 +30,7 @@ const emptyCourse: Course = {
   title: '', subtitle: '', description: '', category: 'Development', level: 'Beginner',
   price: 49, rating: 0, reviews: 0, students: 0, lessons: 0, duration: '0h 0m',
   gradient: gradients[0], icon: 'code', tags: [], status: 'draft',
-  instructor: { id: 'i1', name: 'Sarah Mitchell', title: 'Senior Product Designer', avatarColor: '#6366f1', rating: 4.9, students: 18420, courses: 12 },
+  instructor: { id: 'i1', name: 'Sarah Mitchell', title: 'Senior Product Designer', avatarColor: '#D98A1E', rating: 4.9, students: 18420, courses: 12 },
   updatedAt: new Date().toISOString().slice(0, 10),
   curriculum: [{ id: 's1', title: 'Getting started', lessons: [] }],
   whatYouLearn: [], requirements: [],

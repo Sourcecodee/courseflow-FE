@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Clock, PlayCircle, Users, Award } from 'lucide-react';
+import { Clock, PlayCircle, Users, Award } from '@/components/icons';
 import type { Course } from '@/types';
 import { Badge } from '@/components/ui/Badge';
 import { Avatar } from '@/components/ui/Avatar';
@@ -14,7 +14,6 @@ export function CourseThumb({ course, className, showPlay = true }: { course: Co
       className={cn('relative flex h-40 w-full items-center justify-center overflow-hidden rounded-xl', className)}
       style={{ background: course.gradient }}
     >
-      <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(circle at 20% 20%, white 1px, transparent 1px)', backgroundSize: '18px 18px' }} />
       <Icon className="relative h-14 w-14 text-white/90" strokeWidth={1.4} />
       <div className="absolute left-3 top-3 flex gap-2">
         {course.bestseller && <Badge className="border-0 bg-white/95 text-amber-700 dark:bg-slate-900/90 dark:text-amber-300"><Award className="h-3 w-3" /> Bestseller</Badge>}

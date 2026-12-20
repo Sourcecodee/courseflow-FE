@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, MoreHorizontal, Eye, Check, X, Clock, CheckCircle2 } from 'lucide-react';
+import { Search, MoreHorizontal, Eye, Check, X, Clock, CheckCircle2 } from '@/components/icons';
 import { useCourses } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, Users, DollarSign, Star, Plus, ArrowRight, Eye, MoreHorizontal, TrendingUp } from 'lucide-react';
+import { BookOpen, Users, DollarSign, Medal, Plus, ArrowRight, Eye, MoreHorizontal, TrendingUp } from '@/components/icons';
 import { useCourses, useUsers } from '@/lib/hooks';
 import { useAuth } from '@/context/AuthContext';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -44,7 +44,7 @@ export default function InstructorDashboard() {
         <StatCard label="Active courses" value={String(courses.length)} icon={<BookOpen className="h-5 w-5" />} trend={8} trendLabel="2 added this month" accent="brand" />
         <StatCard label="Total students" value={formatNumber(totalStudents)} icon={<Users className="h-5 w-5" />} trend={18} trendLabel="vs last month" accent="sky" />
         <StatCard label="Est. revenue" value={formatCurrency(revenue)} icon={<DollarSign className="h-5 w-5" />} trend={24} trendLabel="Growing steadily" accent="emerald" />
-        <StatCard label="Average rating" value={avgRating.toFixed(1)} icon={<Star className="h-5 w-5" />} trendLabel={`${formatNumber(totalReviews)} reviews`} accent="amber" />
+        <StatCard label="Average rating" value={avgRating.toFixed(1)} icon={<Medal className="h-5 w-5" />} trendLabel={`${formatNumber(totalReviews)} reviews`} accent="amber" />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
@@ -53,11 +53,11 @@ export default function InstructorDashboard() {
             <div><CardTitle>Revenue overview</CardTitle><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Monthly earnings across all courses</p></div>
             <Badge variant="success" dot><TrendingUp className="mr-1 h-3 w-3" /> +24.8%</Badge>
           </CardHeader>
-          <CardContent><LineChart data={revenueSeries} color="#4f46e5" height={240} /></CardContent>
+          <CardContent><LineChart data={revenueSeries} color="#EC6136" height={240} /></CardContent>
         </Card>
         <Card>
           <CardHeader><CardTitle>New enrollments</CardTitle><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Students joined per month</p></CardHeader>
-          <CardContent><BarChart data={enrollmentSeries} color="#818cf8" height={240} /></CardContent>
+          <CardContent><BarChart data={enrollmentSeries} color="#EFA62E" height={240} /></CardContent>
         </Card>
       </div>
 

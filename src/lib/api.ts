@@ -1,4 +1,5 @@
-const API_URL = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ?? 'http://localhost:5000';
+const configuredUrl = import.meta.env.VITE_API_URL || import.meta.env.API_URL || 'http://localhost:5000';
+const API_URL = configuredUrl.replace(/\/$/, '');
 
 export class ApiError extends Error {
   status: number;
@@ -9,7 +10,11 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+/**
+ * Thin HTTP layer for the CourseFlow backend. All requests include the
+ * session cookie and surface API error messages as typed exceptions.
+ */
+export async function apiRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`${API_URL}/api${path}`, {
@@ -30,44 +35,3 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   }
   return payload as T;
 }
-
-export interface ApiUser {
-  _id: string;
-  uuid?: string;
-  fName: string;
-  email: string;
-  age?: number;
-  role?: string;
-  createdAt?: string;
-  updatedAt?: string;
-}
-
-interface AuthResponse {
-  success: boolean;
-  message: string;
-  user: ApiUser;
-}
-
-export const authApi = {
-  login: (email: string, password: string) =>
-    request<AuthResponse>('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }),
-
-  register: (fName: string, email: string, password: string, role: 'student' | 'instructor') =>
-    request<AuthResponse>('/auth', { method: 'POST', body: JSON.stringify({ fName, email, password, role }) }),
-
-  me: () => request<AuthResponse>('/auth/me'),
-
-  logout: () => request<{ success: boolean; message: string }>('/auth/logout', { method: 'POST' }),
-
-  forgotPassword: (email: string) =>
-    request<{ success: boolean; message: string; devToken?: string }>('/auth/forgot-password', {
-      method: 'POST',
-      body: JSON.stringify({ email }),
-    }),
-
-  resetPassword: (token: string, password: string) =>
-    request<{ success: boolean; message: string }>('/auth/reset-password', {
-      method: 'POST',
-      body: JSON.stringify({ token, password }),
-    }),
-};

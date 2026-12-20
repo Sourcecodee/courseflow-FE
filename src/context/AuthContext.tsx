@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import type { Role, User } from '@/types';
-import { authApi, type ApiUser } from '@/lib/api';
+import type { User } from '@/types';
+import { authService } from '@/lib/auth';
 
 interface AuthContextValue {
   user: User | null;
@@ -13,32 +13,7 @@ interface AuthContextValue {
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
-
-const avatarColors = ['#6366f1', '#8b5cf6', '#0ea5e9', '#ec4899', '#14b8a6', '#f59e0b'];
 const SESSION_FLAG = 'courseflow-session';
-
-function normalizeRole(role?: string): Role {
-  if (role === 'admin') return 'admin';
-  if (role === 'instructor') return 'instructor';
-  return 'student';
-}
-
-function mapUser(apiUser: ApiUser): User {
-  const id = apiUser._id ?? 'unknown';
-  let hash = 0;
-  for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-  const role = normalizeRole(apiUser.role);
-  return {
-    id,
-    name: apiUser.fName,
-    email: apiUser.email,
-    role,
-    avatarColor: avatarColors[hash % avatarColors.length],
-    title: role === 'admin' ? 'Platform Administrator' : role === 'instructor' ? 'Course Instructor' : 'Lifelong learner',
-    joinedAt: apiUser.createdAt?.slice(0, 10) ?? new Date().toISOString().slice(0, 10),
-    status: 'active',
-  };
-}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -50,8 +25,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
     let active = true;
-    authApi.me()
-      .then(({ user: apiUser }) => { if (active) setUser(mapUser(apiUser)); })
+    authService.me()
+      .then((restored) => { if (active) setUser(restored); })
       .catch(() => {
         localStorage.removeItem(SESSION_FLAG);
         if (active) setUser(null);
@@ -61,20 +36,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (email: string, password: string) => {
-    const { user: apiUser } = await authApi.login(email, password);
-    const next = mapUser(apiUser);
+    const next = await authService.login(email, password);
     localStorage.setItem(SESSION_FLAG, '1');
     setUser(next);
     return next;
   };
 
   const register = async ({ name, email, password, role }: { name: string; email: string; password: string; role: 'student' | 'instructor' }) => {
-    await authApi.register(name, email, password, role);
-    return login(email, password);
+    const next = await authService.register(name, email, password, role);
+    localStorage.setItem(SESSION_FLAG, '1');
+    setUser(next);
+    return next;
   };
 
   const logout = async () => {
-    try { await authApi.logout(); } catch { /* clear locally regardless */ }
+    try { await authService.logout(); } catch { /* clear locally regardless */ }
     localStorage.removeItem(SESSION_FLAG);
     setUser(null);
   };

@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, ArrowLeft, CheckCircle2, Send, AlertCircle, Copy } from 'lucide-react';
+import { Mail, ArrowLeft, CheckCircle2, Send, AlertCircle, Copy } from '@/components/icons';
 import { AuthLayout } from './AuthLayout';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
-import { authApi } from '@/lib/api';
+import { authService } from '@/lib/auth';
 import { useNotifications } from '@/context/NotificationContext';
 
 export default function ForgotPassword() {
@@ -20,7 +20,7 @@ export default function ForgotPassword() {
     setError('');
     setLoading(true);
     try {
-      const result = await authApi.forgotPassword(email.trim());
+      const result = await authService.forgotPassword(email.trim());
       setDevToken(result.devToken ?? '');
       setSent(true);
     } catch (err) {

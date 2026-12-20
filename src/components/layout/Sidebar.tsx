@@ -1,5 +1,5 @@
 import { NavLink, Link } from 'react-router-dom';
-import { GraduationCap, Sparkles, LogOut, ChevronRight, Plus } from 'lucide-react';
+import { GraduationCap, Sparkles, LogOut, ChevronRight, Plus } from '@/components/icons';
 import type { Role } from '@/types';
 import { navigation, roleLabels } from '@/lib/navigation';
 import { navIcons } from '@/lib/navIcons';
@@ -74,7 +74,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         <NavSection items={nav.secondary} label="Preferences" />
       </nav>
 
-      <div className="m-4 rounded-xl bg-gradient-to-br from-brand-50 to-indigo-50 p-4 dark:from-brand-950/50 dark:to-indigo-950/30">
+      <div className="m-4 rounded-xl bg-gradient-to-br from-brand-50 to-clay-50 p-4 dark:from-brand-950/50 dark:to-clay-950/20">
         <div className="flex items-center gap-2 text-brand-700 dark:text-brand-300">
           <Sparkles className="h-4 w-4" />
           <span className="text-xs font-semibold">Pro tip</span>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Users, GraduationCap, BookOpen, DollarSign, ArrowRight, ShieldCheck, Activity, Clock } from 'lucide-react';
+import { Users, GraduationCap, BookOpen, DollarSign, ArrowRight, ShieldCheck, Activity, Clock } from '@/components/icons';
 import { useUsers, useCourses, useActivityLogs } from '@/lib/hooks';
 import { PageHeader } from '@/components/common/PageHeader';
 import { StatCard } from '@/components/ui/StatCard';
@@ -43,13 +43,13 @@ export default function AdminDashboard() {
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader className="flex-row items-center justify-between"><div><CardTitle>Platform revenue</CardTitle><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Monthly gross volume</p></div><Badge variant="success" dot>+22.4%</Badge></CardHeader>
-          <div className="p-6"><LineChart data={revenueSeries} color="#4f46e5" height={240} /></div>
+          <div className="p-6"><LineChart data={revenueSeries} color="#EC6136" height={240} /></div>
         </Card>
         <Card>
           <CardHeader><CardTitle>User distribution</CardTitle><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">By account role</p></CardHeader>
           <div className="p-6"><DonutChart data={[
-            { name: 'Students', value: 82, color: '#6366f1' },
-            { name: 'Instructors', value: 13, color: '#8b5cf6' },
+            { name: 'Students', value: 82, color: '#D98A1E' },
+            { name: 'Instructors', value: 13, color: '#7FAF72' },
             { name: 'Admins', value: 5, color: '#94a3b8' },
           ]} size={160} /></div>
         </Card>

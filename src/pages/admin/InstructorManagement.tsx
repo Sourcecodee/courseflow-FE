@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search, GraduationCap, Star, Users, BookOpen, MoreHorizontal, Mail, Eye, UserX, BadgeCheck } from 'lucide-react';
+import { Search, GraduationCap, Medal, Users, BookOpen, MoreHorizontal, Mail, Eye, UserX, BadgeCheck } from '@/components/icons';
 import { useInstructors } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -34,7 +34,7 @@ export default function InstructorManagement() {
       <div className="grid gap-4 sm:grid-cols-3">
         <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{instructors.length}</p><p className="text-xs text-slate-500">Active instructors</p></div><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/50 dark:text-brand-400"><GraduationCap className="h-5 w-5" /></span></div></Card>
         <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{formatNumber(instructors.reduce((a, i) => a + i.students, 0))}</p><p className="text-xs text-slate-500">Students taught</p></div><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-600 dark:bg-sky-950/50 dark:text-sky-400"><Users className="h-5 w-5" /></span></div></Card>
-        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{(instructors.reduce((a, i) => a + i.rating, 0) / Math.max(1, instructors.length)).toFixed(2)}</p><p className="text-xs text-slate-500">Average rating</p></div><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400"><Star className="h-5 w-5" /></span></div></Card>
+        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{(instructors.reduce((a, i) => a + i.rating, 0) / Math.max(1, instructors.length)).toFixed(2)}</p><p className="text-xs text-slate-500">Average rating</p></div><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400"><Medal className="h-5 w-5" /></span></div></Card>
       </div>
 
       {filtered.length === 0 ? <EmptyState title="No instructors found" description="Try a different search term." /> : (
@@ -52,7 +52,7 @@ export default function InstructorManagement() {
               <div className="mt-5 grid grid-cols-3 gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
                 <div className="text-center"><p className="text-sm font-semibold text-slate-900 dark:text-white">{i.courses}</p><p className="text-[11px] text-slate-400">Courses</p></div>
                 <div className="text-center"><p className="text-sm font-semibold text-slate-900 dark:text-white">{formatNumber(i.students)}</p><p className="text-[11px] text-slate-400">Students</p></div>
-                <div className="text-center"><p className="flex items-center justify-center gap-1 text-sm font-semibold text-slate-900 dark:text-white"><Star className="h-3 w-3 fill-amber-400 text-amber-400" /> {i.rating}</p><p className="text-[11px] text-slate-400">Rating</p></div>
+                <div className="text-center"><p className="flex items-center justify-center gap-1 text-sm font-semibold text-slate-900 dark:text-white">{i.rating}</p><p className="text-[11px] text-slate-400">Rating</p></div>
               </div>
               <Button variant="outline" size="sm" fullWidth className="mt-4" onClick={() => setSelected(i)}>View profile</Button>
             </Card>
@@ -68,7 +68,7 @@ export default function InstructorManagement() {
             <div className="grid grid-cols-3 gap-3">
               <div className="rounded-xl border border-slate-200 p-3 text-center dark:border-slate-800"><BookOpen className="mx-auto h-4 w-4 text-brand-600" /><p className="mt-1 text-lg font-semibold text-slate-900 dark:text-white">{selected.courses}</p><p className="text-xs text-slate-400">Courses</p></div>
               <div className="rounded-xl border border-slate-200 p-3 text-center dark:border-slate-800"><Users className="mx-auto h-4 w-4 text-brand-600" /><p className="mt-1 text-lg font-semibold text-slate-900 dark:text-white">{formatNumber(selected.students)}</p><p className="text-xs text-slate-400">Students</p></div>
-              <div className="rounded-xl border border-slate-200 p-3 text-center dark:border-slate-800"><Star className="mx-auto h-4 w-4 text-amber-500" /><p className="mt-1 text-lg font-semibold text-slate-900 dark:text-white">{selected.rating}</p><p className="text-xs text-slate-400">Rating</p></div>
+              <div className="rounded-xl border border-slate-200 p-3 text-center dark:border-slate-800"><Medal className="mx-auto h-4 w-4 text-brand-600" /><p className="mt-1 text-lg font-semibold text-slate-900 dark:text-white">{selected.rating}</p><p className="text-xs text-slate-400">Rating</p></div>
             </div>
           </div>
         )}

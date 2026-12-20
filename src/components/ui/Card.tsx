@@ -33,7 +33,7 @@ export function SectionHeading({ title, description, action }: { title: string; 
   return (
     <div className="mb-5 flex items-end justify-between gap-4">
       <div>
-        <h2 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-white">{title}</h2>
+        <h2 className="display-title text-2xl leading-tight text-slate-900 dark:text-slate-50">{title}</h2>
         {description && <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{description}</p>}
       </div>
       {action}

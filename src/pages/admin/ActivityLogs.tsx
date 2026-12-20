@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, ScrollText, Download, ShieldCheck, Clock, Globe2 } from 'lucide-react';
+import { Search, ScrollText, Download, ShieldCheck, Clock, Globe2 } from '@/components/icons';
 import { useActivityLogs } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';

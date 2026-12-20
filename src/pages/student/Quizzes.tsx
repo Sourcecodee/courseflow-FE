@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CircleHelp, Clock, ListChecks, Play, Trophy, RotateCcw, CheckCircle2 } from 'lucide-react';
+import { CircleHelp, Clock, ListChecks, Play, Trophy, RotateCcw, CheckCircle2 } from '@/components/icons';
 import { useQuizzes, useCourses } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';
