@@ -148,8 +148,23 @@ export const endpoints = {
   getActivityLogs: async (): Promise<ActivityLog[]> =>
     (await apiRequest<any[]>('/activity-logs')).map(logDto),
 
-  getAnalytics: async (): Promise<{ courses: number; students: number; instructors: number; revenue: number; averageRating: number }> =>
-    apiRequest('/analytics'),
+  getCategories: async (): Promise<string[]> => apiRequest<string[]>('/categories'),
+
+  getCourseReviews: async (id: string): Promise<unknown[]> => apiRequest<unknown[]>(`/courses/${id}/reviews`),
+
+  getQuizDetail: async (id: string): Promise<{ id: string; title: string; duration: string; questions: Array<{ id: string; prompt: string; options: string[] }> }> =>
+    apiRequest(`/quizzes/${id}`),
+
+  getAppNotifications: async (): Promise<Array<{ id: string; title: string; body: string; tone: string }>> =>
+    apiRequest('/notifications'),
+
+  getAnalytics: async (): Promise<{
+    courses: number; students: number; instructors: number; revenue: number; averageRating: number;
+    revenueSeries: Array<{ label: string; value: number }>;
+    enrollmentSeries: Array<{ label: string; value: number }>;
+    weeklyActivity: Array<{ label: string; value: number }>;
+    categoryBreakdown: Array<{ name: string; value: number; color: string }>;
+  }> => apiRequest('/analytics'),
 
   enroll: (courseId: string) =>
     apiRequest<Enrollment>('/enrollments', { method: 'POST', body: JSON.stringify({ courseId }) }),

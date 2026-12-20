@@ -65,10 +65,7 @@ export default function Learning() {
   }
 
   const course = courseQ.data;
-  const resources = active?.resources ?? [
-    { name: 'Course slides.pdf', size: '4.2 MB' },
-    { name: 'Starter files.zip', size: '12.8 MB' },
-  ];
+  const resources = active?.resources ?? [];
 
   return (
     <div className="space-y-5">
@@ -134,7 +131,7 @@ export default function Learning() {
               { id: 'overview', label: 'Overview', icon: <FileText className="h-4 w-4" /> },
               { id: 'resources', label: 'Resources', icon: <Download className="h-4 w-4" />, count: resources.length },
               { id: 'notes', label: 'Notes', icon: <StickyNote className="h-4 w-4" /> },
-              { id: 'discussion', label: 'Discussion', icon: <MessageSquare className="h-4 w-4" />, count: 12 },
+              { id: 'discussion', label: 'Discussion', icon: <MessageSquare className="h-4 w-4" /> },
             ]} active={tab} onChange={setTab} className="px-4" />
             <div className="p-6">
               {tab === 'overview' && (
@@ -162,15 +159,7 @@ export default function Learning() {
               )}
               {tab === 'discussion' && (
                 <div className="space-y-4">
-                  {[
-                    { name: 'Priya Sharma', text: 'This explanation finally made it click for me. Thank you!' },
-                    { name: 'Marcus Lee', text: 'Is there a recommended way to handle edge cases here?' },
-                  ].map((c) => (
-                    <div key={c.name} className="flex gap-3">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-semibold text-white">{c.name.split(' ').map((n) => n[0]).join('')}</span>
-                      <div><p className="text-sm font-medium text-slate-900 dark:text-white">{c.name}</p><p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{c.text}</p></div>
-                    </div>
-                  ))}
+                  <p className="text-sm text-slate-500 dark:text-slate-400">No comments yet. Start the conversation with a question or something you learned.</p>
                   <input placeholder="Add a comment…" className="h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-brand-400 dark:border-slate-700 dark:bg-slate-950" />
                 </div>
               )}

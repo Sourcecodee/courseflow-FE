@@ -39,7 +39,7 @@ export default function ForgotPassword() {
           <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">We sent a reset link to <strong className="text-slate-900 dark:text-white">{email}</strong>.</p>
           {devToken && (
             <div className="mt-4 rounded-lg border border-brand-200 bg-white p-3 text-left dark:border-brand-900 dark:bg-slate-900">
-              <p className="text-xs font-medium text-brand-700 dark:text-brand-300">Demo mode — no email provider is configured</p>
+              <p className="text-xs font-medium text-brand-700 dark:text-brand-300">Development mode — no email provider is configured</p>
               <p className="mt-1 break-all text-xs text-slate-500">Open this link to reset your password:</p>
               <div className="mt-2 flex items-center gap-2">
                 <a href={resetUrl} className="min-w-0 flex-1 truncate text-xs font-medium text-brand-600 underline dark:text-brand-400">{resetUrl}</a>

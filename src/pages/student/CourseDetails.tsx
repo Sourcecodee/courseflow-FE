@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Clock, Users, BarChart3, Globe2, PlayCircle, Check, Award, Infinity, Smartphone, BookOpen, FileText, Share2, Heart, Lock } from '@/components/icons';
-import { useCourse, useCourses, useEnrollments, queryKeys } from '@/lib/hooks';
+import { useCourse, useCourses, useEnrollments, useCourseReviews, queryKeys } from '@/lib/hooks';
 import { endpoints } from '@/lib/endpoints';
 import { useNotifications } from '@/context/NotificationContext';
 import { getCourseIcon } from '@/lib/icons';
@@ -13,17 +13,13 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Avatar } from '@/components/ui/Avatar';
 import { Rating } from '@/components/ui/Rating';
-import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Tabs } from '@/components/ui/Tabs';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { ErrorState } from '@/components/common/ErrorState';
+import { EmptyState } from '@/components/ui/EmptyState';
 
-const mockReviews = [
-  { name: 'Priya Sharma', color: '#D98A1E', date: 'Feb 12, 2025', rating: 5, text: 'Absolutely fantastic course. The explanations are clear and the projects are genuinely useful. Highly recommended!' },
-  { name: 'Marcus Lee', color: '#7FAF72', date: 'Feb 08, 2025', rating: 5, text: 'Well structured and easy to follow. I went from zero to building my own app in a couple of weeks.' },
-  { name: 'Emily Carter', color: '#E88A6C', date: 'Jan 30, 2025', rating: 4, text: 'Great content and a very knowledgeable instructor. Would love more advanced examples in the later sections.' },
-];
+
 
 export default function CourseDetails() {
   const { id = '' } = useParams();
@@ -32,6 +28,7 @@ export default function CourseDetails() {
   const { data: courses = [] } = useCourses();
   const { success, error } = useNotifications();
   const enrollmentsQ = useEnrollments();
+  const reviewsQ = useCourseReviews(id);
   const queryClient = useQueryClient();
   const [tab, setTab] = useState('overview');
   const [openSection, setOpenSection] = useState<string | null>(null);
@@ -167,17 +164,14 @@ export default function CourseDetails() {
             {tab === 'reviews' && (
               <div className="space-y-5">
                 <div className="flex items-center gap-6 rounded-xl border border-slate-200 p-5 dark:border-slate-800">
-                  <div className="text-center"><p className="text-4xl font-bold text-slate-900 dark:text-white">{course.rating}</p><Rating value={course.rating} /><p className="mt-1 text-xs text-slate-400">Course rating</p></div>
-                  <div className="flex-1 space-y-1.5">
-                    {[5,4,3,2,1].map((s) => <div key={s} className="flex items-center gap-2 text-xs"><span className="w-3 text-slate-500">{s}</span><ProgressBar value={s === 5 ? 78 : s === 4 ? 16 : s === 3 ? 4 : 1} color="success" size="sm" /></div>)}
-                  </div>
+                  <div className="text-center"><p className="text-4xl font-bold text-slate-900 dark:text-white">{course.rating}</p><Rating value={course.rating} count={course.reviews} /><p className="mt-1 text-xs text-slate-400">Course rating</p></div>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">Ratings are based on verified student reviews. Share your experience after completing the course.</p>
                 </div>
-                {mockReviews.map((r) => (
-                  <div key={r.name} className="rounded-xl border border-slate-200 p-5 dark:border-slate-800">
-                    <div className="flex items-center gap-3"><Avatar name={r.name} color={r.color} size="sm" /><div><p className="text-sm font-medium text-slate-900 dark:text-white">{r.name}</p><p className="text-xs text-slate-400">{r.date}</p></div><span className="ml-auto"><Rating value={r.rating} /></span></div>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{r.text}</p>
-                  </div>
-                ))}
+                {(reviewsQ.data ?? []).length === 0 ? (
+                  <EmptyState title="No reviews yet" description="Be the first to share what you learned in this course." />
+                ) : (
+                  <p className="text-sm text-slate-500">{reviewsQ.data?.length} reviews</p>
+                )}
               </div>
             )}
           </div>

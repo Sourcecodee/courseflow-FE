@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Users, GraduationCap, BookOpen, ShieldCheck, Activity, Clock } from '@/components/icons';
-import { useUsers, useCourses, useActivityLogs } from '@/lib/hooks';
+import { useUsers, useCourses, useActivityLogs, useAnalytics } from '@/lib/hooks';
 import { PageHeader } from '@/components/common/PageHeader';
 import { StatCard } from '@/components/ui/StatCard';
 import { Card, CardHeader, CardTitle, SectionHeading } from '@/components/ui/Card';
@@ -10,7 +10,6 @@ import { Avatar } from '@/components/ui/Avatar';
 import { PageSkeleton } from '@/components/ui/Skeleton';
 import { ErrorState } from '@/components/common/ErrorState';
 import { LineChart, DonutChart } from '@/components/charts/Charts';
-import { revenueSeries } from '@/data/mockData';
 import { formatCurrency, formatNumber, timeAgo } from '@/lib/utils';
 
 const logCategoryVariant = { auth: 'info', course: 'brand', user: 'warning', system: 'neutral', payment: 'success' } as const;
@@ -19,6 +18,7 @@ export default function AdminDashboard() {
   const usersQ = useUsers();
   const coursesQ = useCourses();
   const logsQ = useActivityLogs();
+  const analyticsQ = useAnalytics();
 
   if (usersQ.isPending || coursesQ.isPending || logsQ.isPending) return <PageSkeleton />;
   if (usersQ.isError || coursesQ.isError || logsQ.isError) return <ErrorState onRetry={() => { usersQ.refetch(); coursesQ.refetch(); logsQ.refetch(); }} />;
@@ -43,7 +43,7 @@ export default function AdminDashboard() {
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader className="flex-row items-center justify-between"><div><CardTitle>Platform revenue</CardTitle><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Monthly gross volume</p></div><Badge variant="success" dot>+22.4%</Badge></CardHeader>
-          <div className="p-6"><LineChart data={revenueSeries} color="#EC6136" height={240} /></div>
+          <div className="p-6"><LineChart data={analyticsQ.data?.revenueSeries ?? []} color="#EC6136" height={240} /></div>
         </Card>
         <Card>
           <CardHeader><CardTitle>User distribution</CardTitle><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">By account role</p></CardHeader>

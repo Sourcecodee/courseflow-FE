@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Mail, MoreHorizontal, UserCheck, UserX, Users, GraduationCap, Download, Eye } from '@/components/icons';
+import { Mail, MoreHorizontal, UserCheck, UserX, Download, Eye } from '@/components/icons';
 import { useUsers, useCourses } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -38,9 +38,9 @@ export default function InstructorStudents() {
       <PageHeader title="Students" description="Manage the learners enrolled in your courses." actions={<Button variant="outline" leftIcon={<Download className="h-4 w-4" />} onClick={() => success('Export started', 'Student list is being prepared as CSV.')}>Export</Button>} />
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{students.length}</p><p className="text-xs text-slate-500">Total students</p></div><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/50 dark:text-brand-400"><Users className="h-5 w-5" /></span></div></Card>
-        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{students.filter((s) => s.status === 'active').length}</p><p className="text-xs text-slate-500">Active learners</p></div><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400"><UserCheck className="h-5 w-5" /></span></div></Card>
-        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">73%</p><p className="text-xs text-slate-500">Avg. completion</p></div><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400"><GraduationCap className="h-5 w-5" /></span></div></Card>
+        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{students.length}</p><p className="text-xs text-slate-500">Total students</p></div></div></Card>
+        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{students.filter((s) => s.status === 'active').length}</p><p className="text-xs text-slate-500">Active learners</p></div></div></Card>
+        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">73%</p><p className="text-xs text-slate-500">Avg. completion</p></div></div></Card>
       </div>
 
       <Card className="overflow-hidden">

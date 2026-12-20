@@ -13,7 +13,16 @@ export const queryKeys = {
   instructors: ['instructors'] as const,
   activityLogs: ['activity-logs'] as const,
   analytics: ['analytics'] as const,
+  categories: ['categories'] as const,
+  notifications: ['app-notifications'] as const,
+  reviews: (courseId: string) => ['reviews', courseId] as const,
+  quiz: (id: string) => ['quiz', id] as const,
 };
+
+export const useCategories = () => useQuery({ queryKey: queryKeys.categories, queryFn: endpoints.getCategories });
+export const useAppNotifications = () => useQuery({ queryKey: queryKeys.notifications, queryFn: endpoints.getAppNotifications });
+export const useCourseReviews = (courseId: string) => useQuery({ queryKey: queryKeys.reviews(courseId), queryFn: () => endpoints.getCourseReviews(courseId), enabled: !!courseId });
+export const useQuizDetail = (id: string) => useQuery({ queryKey: queryKeys.quiz(id), queryFn: () => endpoints.getQuizDetail(id), enabled: !!id });
 
 export const useCourses = () => useQuery({ queryKey: queryKeys.courses, queryFn: endpoints.getCourses });
 export const useCourse = (id: string) => useQuery({ queryKey: queryKeys.course(id), queryFn: () => endpoints.getCourse(id), enabled: !!id });

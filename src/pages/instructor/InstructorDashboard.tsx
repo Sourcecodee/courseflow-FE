@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { BookOpen, Plus, Eye, MoreHorizontal, TrendingUp } from '@/components/icons';
-import { useCourses, useUsers } from '@/lib/hooks';
+import { useCourses, useUsers, useAnalytics } from '@/lib/hooks';
 import { useAuth } from '@/context/AuthContext';
 import { PageHeader } from '@/components/common/PageHeader';
 import { StatCard } from '@/components/ui/StatCard';
@@ -14,13 +14,13 @@ import { Dropdown } from '@/components/ui/Dropdown';
 import { PageSkeleton } from '@/components/ui/Skeleton';
 import { ErrorState } from '@/components/common/ErrorState';
 import { LineChart, BarChart } from '@/components/charts/Charts';
-import { revenueSeries, enrollmentSeries } from '@/data/mockData';
 import { formatCurrency, formatNumber } from '@/lib/utils';
 
 export default function InstructorDashboard() {
   const { user } = useAuth();
   const coursesQ = useCourses();
   const usersQ = useUsers();
+  const analyticsQ = useAnalytics();
 
   if (coursesQ.isPending || usersQ.isPending) return <PageSkeleton />;
   if (coursesQ.isError || usersQ.isError) return <ErrorState onRetry={() => { coursesQ.refetch(); usersQ.refetch(); }} />;
@@ -53,11 +53,11 @@ export default function InstructorDashboard() {
             <div><CardTitle>Revenue overview</CardTitle><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Monthly earnings across all courses</p></div>
             <Badge variant="success" dot><TrendingUp className="mr-1 h-3 w-3" /> +24.8%</Badge>
           </CardHeader>
-          <CardContent><LineChart data={revenueSeries} color="#EC6136" height={240} /></CardContent>
+          <CardContent><LineChart data={analyticsQ.data?.revenueSeries ?? []} color="#D84E28" height={240} /></CardContent>
         </Card>
         <Card>
           <CardHeader><CardTitle>New enrollments</CardTitle><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Students joined per month</p></CardHeader>
-          <CardContent><BarChart data={enrollmentSeries} color="#EFA62E" height={240} /></CardContent>
+          <CardContent><BarChart data={analyticsQ.data?.enrollmentSeries ?? []} color="#D98A1E" height={240} /></CardContent>
         </Card>
       </div>
 

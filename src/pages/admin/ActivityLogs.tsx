@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ScrollText, Download, ShieldCheck, Clock, Globe2 } from '@/components/icons';
+import { Download, Globe2 } from '@/components/icons';
 import { useActivityLogs } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -41,10 +41,10 @@ export default function ActivityLogs() {
       <PageHeader title="Activity logs" description="Audit trail of all events across the platform." actions={<Button variant="outline" leftIcon={<Download className="h-4 w-4" />} onClick={() => success('Export started', 'Activity logs are being exported.')}>Export logs</Button>} />
 
       <div className="grid gap-4 sm:grid-cols-4">
-        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{logs.length}</p><p className="text-xs text-slate-500">Total events</p></div><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/50 dark:text-brand-400"><ScrollText className="h-5 w-5" /></span></div></Card>
-        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{logs.filter((l) => l.category === 'auth').length}</p><p className="text-xs text-slate-500">Authentication</p></div><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-600 dark:bg-sky-950/50 dark:text-sky-400"><ShieldCheck className="h-5 w-5" /></span></div></Card>
-        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{logs.filter((l) => l.category === 'course').length}</p><p className="text-xs text-slate-500">Course events</p></div><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400"><ScrollText className="h-5 w-5" /></span></div></Card>
-        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{logs.filter((l) => l.category === 'payment').length}</p><p className="text-xs text-slate-500">Payments</p></div><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400"><Clock className="h-5 w-5" /></span></div></Card>
+        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{logs.length}</p><p className="text-xs text-slate-500">Total events</p></div></div></Card>
+        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{logs.filter((l) => l.category === 'auth').length}</p><p className="text-xs text-slate-500">Authentication</p></div></div></Card>
+        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{logs.filter((l) => l.category === 'course').length}</p><p className="text-xs text-slate-500">Course events</p></div></div></Card>
+        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{logs.filter((l) => l.category === 'payment').length}</p><p className="text-xs text-slate-500">Payments</p></div></div></Card>
       </div>
 
       <Card className="overflow-hidden">

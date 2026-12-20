@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { PlayCircle, CalendarDays } from '@/components/icons';
 import { useAuth } from '@/context/AuthContext';
-import { useCourses, useEnrollments, useAssignments, useCertificates } from '@/lib/hooks';
+import { useCourses, useEnrollments, useAssignments, useCertificates, useAnalytics } from '@/lib/hooks';
 import { StatCard } from '@/components/ui/StatCard';
 import { Card, CardContent, CardHeader, CardTitle, SectionHeading } from '@/components/ui/Card';
 import { ProgressBar } from '@/components/ui/ProgressBar';
@@ -10,7 +10,6 @@ import { PageSkeleton } from '@/components/ui/Skeleton';
 import { ErrorState } from '@/components/common/ErrorState';
 import { CourseCard } from '@/components/course/CourseCard';
 import { BarChart } from '@/components/charts/Charts';
-import { weeklyActivity } from '@/data/mockData';
 import { formatDate } from '@/lib/utils';
 import type { Course, Enrollment } from '@/types';
 
@@ -44,6 +43,7 @@ export default function StudentDashboard() {
   const enrollmentsQ = useEnrollments();
   const assignmentsQ = useAssignments();
   const certificatesQ = useCertificates();
+  const analyticsQ = useAnalytics();
 
   if (coursesQ.isPending || enrollmentsQ.isPending || assignmentsQ.isPending) return <PageSkeleton />;
   if (coursesQ.isError || enrollmentsQ.isError) return <ErrorState onRetry={() => { coursesQ.refetch(); enrollmentsQ.refetch(); }} />;
@@ -90,7 +90,7 @@ export default function StudentDashboard() {
             <div><CardTitle>Learning activity</CardTitle><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Hours spent learning this week</p></div>
             <Badge variant="success" dot>On track</Badge>
           </CardHeader>
-          <CardContent><BarChart data={weeklyActivity} color="#D98A1E" height={200} /></CardContent>
+          <CardContent><BarChart data={analyticsQ.data?.weeklyActivity ?? []} color="#D98A1E" height={200} /></CardContent>
         </Card>
 
         <Card>

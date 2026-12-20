@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Plus, Pencil, Trash2, Eye, MoreHorizontal, BookOpen, Users, CheckCircle2 } from '@/components/icons';
+import { Plus, Pencil, Trash2, Eye, MoreHorizontal } from '@/components/icons';
 import { useCourses } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { useConfirm } from '@/context/ConfirmContext';
@@ -41,9 +41,9 @@ export default function CourseManagement() {
       <PageHeader title="My courses" description="Create, edit and manage your course catalogue." actions={<Link to="/instructor/courses/new"><Button leftIcon={<Plus className="h-4 w-4" />}>Create new course</Button></Link>} />
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{courses.length}</p><p className="text-xs text-slate-500">Total courses</p></div><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/50 dark:text-brand-400"><BookOpen className="h-5 w-5" /></span></div></Card>
-        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{courses.filter((c) => c.status === 'published').length}</p><p className="text-xs text-slate-500">Published</p></div><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400"><CheckCircle2 className="h-5 w-5" /></span></div></Card>
-        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{formatNumber(courses.reduce((a, c) => a + c.students, 0))}</p><p className="text-xs text-slate-500">Total students</p></div><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-600 dark:bg-sky-950/50 dark:text-sky-400"><Users className="h-5 w-5" /></span></div></Card>
+        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{courses.length}</p><p className="text-xs text-slate-500">Total courses</p></div></div></Card>
+        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{courses.filter((c) => c.status === 'published').length}</p><p className="text-xs text-slate-500">Published</p></div></div></Card>
+        <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{formatNumber(courses.reduce((a, c) => a + c.students, 0))}</p><p className="text-xs text-slate-500">Total students</p></div></div></Card>
       </div>
 
       <Card className="overflow-hidden">

@@ -60,23 +60,12 @@ export default function Login() {
     }
   };
 
-  const useDemo = () => {
-    setEmail('student@courseflow.io');
-    setPassword('demo1234');
-    setFieldErrors({});
-    setFormError('');
-  };
 
   return (
     <AuthLayout
       title="Welcome back."
       subtitle="Sign in to pick up right where you left off."
-      footer={
-        <div className="flex items-center justify-between gap-3">
-          <Link to="/register" className="font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 hover:decoration-brand-500 dark:text-brand-300">Create account</Link>
-          <button type="button" onClick={useDemo} disabled={loading} className="text-slate-500 underline decoration-slate-300 underline-offset-4 hover:text-brand-600 disabled:opacity-50 dark:text-slate-400">Use demo</button>
-        </div>
-      }
+      footer={<Link to="/register" className="font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 hover:decoration-brand-500 dark:text-brand-300">Create an account</Link>}
     >
       {formError && (
         <div role="alert" aria-live="assertive" className="mb-5 flex items-start gap-2 border-l-2 border-brand-500 bg-brand-50 px-3 py-2 text-xs leading-relaxed text-brand-800 dark:bg-brand-950/30 dark:text-brand-200">

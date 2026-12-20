@@ -12,7 +12,7 @@ import { Input, Textarea, Select } from '@/components/ui/Input';
 import { Badge } from '@/components/ui/Badge';
 import { Tabs } from '@/components/ui/Tabs';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { categories } from '@/data/mockData';
+const categories = ['Development', 'Design', 'Data Science', 'Business', 'Marketing', 'Cloud & DevOps', 'Photography'];
 import { cn } from '@/lib/utils';
 import type { Course, Lesson, Section } from '@/types';
 

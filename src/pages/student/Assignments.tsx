@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { ClipboardList, CalendarDays, Clock, CheckCircle2, AlertCircle, Send, Eye, Trophy } from '@/components/icons';
+import { ClipboardList, CalendarDays, Clock, AlertCircle, Send, Eye, Trophy } from '@/components/icons';
 import { useAssignments, useCourses, queryKeys } from '@/lib/hooks';
 import { endpoints } from '@/lib/endpoints';
 import { useNotifications } from '@/context/NotificationContext';
@@ -63,9 +63,9 @@ export default function Assignments() {
       <PageHeader title="Assignments" description="Submit your work and track feedback from your instructors." actions={<Badge variant="brand" className="px-3 py-1.5"><ClipboardList className="h-3.5 w-3.5" /> {assignments.filter((a) => a.status === 'pending').length} pending</Badge>} />
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <Card className="p-5"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/50 dark:text-brand-400"><ClipboardList className="h-5 w-5" /></span><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{assignments.length}</p><p className="text-xs text-slate-500">Total assignments</p></div></div></Card>
-        <Card className="p-5"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400"><CheckCircle2 className="h-5 w-5" /></span><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{assignments.filter((a) => a.status === 'graded' || a.status === 'submitted').length}</p><p className="text-xs text-slate-500">Submitted</p></div></div></Card>
-        <Card className="p-5"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400"><Trophy className="h-5 w-5" /></span><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{assignments.filter((a) => a.grade).reduce((a, x) => a + (x.grade ?? 0), 0) / Math.max(1, assignments.filter((a) => a.grade).length)}</p><p className="text-xs text-slate-500">Average grade</p></div></div></Card>
+        <Card className="p-5"><div className="flex items-center gap-3"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{assignments.length}</p><p className="text-xs text-slate-500">Total assignments</p></div></div></Card>
+        <Card className="p-5"><div className="flex items-center gap-3"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{assignments.filter((a) => a.status === 'graded' || a.status === 'submitted').length}</p><p className="text-xs text-slate-500">Submitted</p></div></div></Card>
+        <Card className="p-5"><div className="flex items-center gap-3"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{assignments.filter((a) => a.grade).reduce((a, x) => a + (x.grade ?? 0), 0) / Math.max(1, assignments.filter((a) => a.grade).length)}</p><p className="text-xs text-slate-500">Average grade</p></div></div></Card>
       </div>
 
       <Tabs items={tabs} active={tab} onChange={setTab} />

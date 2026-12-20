@@ -1,5 +1,5 @@
 import { Download, Filter } from '@/components/icons';
-import { useCourses } from '@/lib/hooks';
+import { useCourses, useAnalytics } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';
 import { StatCard } from '@/components/ui/StatCard';
@@ -10,12 +10,12 @@ import { Select } from '@/components/ui/Input';
 import { ErrorState } from '@/components/common/ErrorState';
 import { PageSkeleton } from '@/components/ui/Skeleton';
 import { LineChart, BarChart, DonutChart } from '@/components/charts/Charts';
-import { revenueSeries, enrollmentSeries, categoryBreakdown, weeklyActivity } from '@/data/mockData';
 import { formatCurrency, formatNumber } from '@/lib/utils';
 
 export default function InstructorAnalytics() {
   const { data: courses = [], isPending, isError, refetch } = useCourses();
   const { success } = useNotifications();
+  const analyticsQ = useAnalytics();
 
   if (isPending) return <PageSkeleton />;
   if (isError) return <ErrorState onRetry={refetch} />;
@@ -39,24 +39,24 @@ export default function InstructorAnalytics() {
 
       <Card>
         <CardHeader className="flex-row items-center justify-between"><div><CardTitle>Revenue over time</CardTitle><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Gross earnings from course sales</p></div><Badge variant="success" dot>Growing</Badge></CardHeader>
-        <div className="p-6"><LineChart data={revenueSeries} height={280} /></div>
+        <div className="p-6"><LineChart data={analyticsQ.data?.revenueSeries ?? []} height={280} /></div>
       </Card>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader><CardTitle>Enrollments</CardTitle><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">New students per month</p></CardHeader>
-          <div className="p-6"><BarChart data={enrollmentSeries} color="#D98A1E" height={240} /></div>
+          <div className="p-6"><BarChart data={analyticsQ.data?.enrollmentSeries ?? []} color="#D98A1E" height={240} /></div>
         </Card>
         <Card>
           <CardHeader><CardTitle>Engagement by day</CardTitle><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Average active minutes</p></CardHeader>
-          <div className="p-6"><BarChart data={weeklyActivity} color="#7FAF72" height={240} /></div>
+          <div className="p-6"><BarChart data={analyticsQ.data?.weeklyActivity ?? []} color="#7FAF72" height={240} /></div>
         </Card>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader><CardTitle>Audience by category</CardTitle></CardHeader>
-          <div className="p-6"><DonutChart data={categoryBreakdown} size={180} /></div>
+          <div className="p-6"><DonutChart data={analyticsQ.data?.categoryBreakdown ?? []} size={180} /></div>
         </Card>
         <Card>
           <CardHeader><CardTitle>Top performing courses</CardTitle></CardHeader>

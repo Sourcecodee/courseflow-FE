@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, Grid2X2, List, X, BookOpen } from '@/components/icons';
 import { useCourses } from '@/lib/hooks';
-import { categories } from '@/data/mockData';
+import { useCategories } from '@/lib/hooks';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -28,6 +28,8 @@ export default function Discover() {
   const perPage = 6;
 
   const { data: courses = [], isPending, isError, refetch } = useCourses();
+  const { data: categoryList = [] } = useCategories();
+  const categories = ['All', ...categoryList];
 
   useEffect(() => { setPage(1); }, [query, category, level, sort]);
   useEffect(() => { setQuery(params.get('q') ?? ''); }, [params]);

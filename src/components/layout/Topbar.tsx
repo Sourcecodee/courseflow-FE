@@ -7,17 +7,15 @@ import { Avatar } from '@/components/ui/Avatar';
 import { Badge } from '@/components/ui/Badge';
 import { Dropdown } from '@/components/ui/Dropdown';
 import { roleLabels } from '@/lib/navigation';
+import { useAppNotifications } from '@/lib/hooks';
 
-const sampleNotifications = [
-  { title: 'New assignment due', body: 'Build a responsive portfolio is due in 3 days.', color: 'bg-amber-500' },
-  { title: 'Course progress', body: 'You completed 68% of React Bootcamp.', color: 'bg-brand-500' },
-  { title: 'New message from Sarah', body: 'Feedback on your design project is ready.', color: 'bg-emerald-500' },
-];
+
 
 export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
+  const notificationsQ = useAppNotifications();
   const [query, setQuery] = useState('');
 
   if (!user) return null;
@@ -62,7 +60,10 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
           }
           items={[
             { label: '', separatorOnly: true },
-            ...sampleNotifications.map((n) => ({ label: n.title, icon: <span className={`h-2 w-2 rounded-full ${n.color}`} /> })),
+            ...(notificationsQ.data ?? []).map((n) => ({
+              label: n.title,
+              icon: <span className={`h-2 w-2 rounded-full ${n.tone === 'warning' ? 'bg-amber-500' : 'bg-brand-500'}`} />,
+            })),
             { label: '', separatorOnly: true },
           ]}
           className="hidden sm:block"
