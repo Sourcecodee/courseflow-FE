@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Clock, Users, BarChart3, Globe2, PlayCircle, Check, ChevronDown, Award, Infinity, Smartphone, BookOpen, FileText, Share2, Heart, Lock } from '@/components/icons';
-import { useCourse, useCourses } from '@/lib/hooks';
+import { useCourse, useCourses, useEnrollments, queryKeys } from '@/lib/hooks';
+import { endpoints } from '@/lib/endpoints';
 import { useNotifications } from '@/context/NotificationContext';
 import { getCourseIcon } from '@/lib/icons';
 import { formatCurrency, formatNumber } from '@/lib/utils';
@@ -28,10 +30,24 @@ export default function CourseDetails() {
   const navigate = useNavigate();
   const { data: course, isPending, isError, refetch } = useCourse(id);
   const { data: courses = [] } = useCourses();
-  const { success } = useNotifications();
+  const { success, error } = useNotifications();
+  const enrollmentsQ = useEnrollments();
+  const queryClient = useQueryClient();
   const [tab, setTab] = useState('overview');
-  const [openSection, setOpenSection] = useState<string | null>('s1');
-  const [enrolled, setEnrolled] = useState(false);
+  const [openSection, setOpenSection] = useState<string | null>(null);
+
+
+  const enrolled = enrollmentsQ.data?.some((e) => e.courseId === course?.id) ?? false;
+  const enrollMutation = useMutation({
+    mutationFn: () => endpoints.enroll(course?.id ?? ''),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.enrollments });
+      success('Enrolled successfully!', `You now have access to ${course?.title}.`);
+    },
+    onError: () => error('Could not enroll', 'Please try again.'),
+  });
+  const enroll = () => enrollMutation.mutate();
+  const currentOpen = openSection || course?.curriculum?.[0]?.id || null;
 
   if (isPending) return <div className="space-y-6"><Skeleton className="h-64 w-full rounded-2xl" /><div className="grid gap-6 lg:grid-cols-3"><div className="space-y-4 lg:col-span-2"><Skeleton className="h-8 w-2/3" /><Skeleton className="h-4 w-full" /><Skeleton className="h-4 w-5/6" /><Skeleton className="h-40 w-full" /></div><Skeleton className="h-80 rounded-2xl" /></div></div>;
   if (isError || !course) return <ErrorState message="We couldn't find that course." onRetry={refetch} />;
@@ -40,10 +56,6 @@ export default function CourseDetails() {
   const related = courses.filter((c) => c.id !== course.id && c.category === course.category).slice(0, 3);
   const lessons = course.curriculum?.flatMap((s) => s.lessons) ?? [];
 
-  const enroll = () => {
-    setEnrolled(true);
-    success('Enrolled successfully!', `You now have access to ${course.title}.`);
-  };
 
   return (
     <div className="space-y-6">
@@ -106,16 +118,16 @@ export default function CourseDetails() {
               <div>
                 <div className="mb-4 flex items-center justify-between">
                   <p className="text-sm text-slate-500 dark:text-slate-400">{course.curriculum?.length ?? 0} sections · {lessons.length} lessons · {course.duration}</p>
-                  <button onClick={() => setOpenSection(openSection ? null : 's1')} className="text-sm font-medium text-brand-600 dark:text-brand-400">Toggle all</button>
+                  <button onClick={() => setOpenSection(currentOpen ? null : (course.curriculum?.[0]?.id ?? null))} className="text-sm font-medium text-brand-600 dark:text-brand-400">Toggle all</button>
                 </div>
                 <div className="space-y-3">
                   {course.curriculum?.map((section) => (
                     <div key={section.id} className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
                       <button onClick={() => setOpenSection(openSection === section.id ? null : section.id)} className="flex w-full items-center justify-between bg-slate-50 px-5 py-4 text-left dark:bg-slate-800/50">
                         <div><p className="font-medium text-slate-900 dark:text-white">{section.title}</p><p className="mt-0.5 text-xs text-slate-400">{section.lessons.length} lessons</p></div>
-                        <ChevronDown className={`h-5 w-5 text-slate-400 transition-transform ${openSection === section.id ? 'rotate-180' : ''}`} />
+                        <ChevronDown className={`h-5 w-5 text-slate-400 transition-transform ${currentOpen === section.id ? 'rotate-180' : ''}`} />
                       </button>
-                      {openSection === section.id && (
+                      {currentOpen === section.id && (
                         <div className="divide-y divide-slate-100 dark:divide-slate-800">
                           {section.lessons.map((l) => (
                             <div key={l.id} className="flex items-center gap-3 px-5 py-3">
@@ -180,7 +192,7 @@ export default function CourseDetails() {
                 <span className="text-3xl font-bold text-slate-900 dark:text-white">{formatCurrency(course.price)}</span>
                 {course.oldPrice && <><span className="text-lg text-slate-400 line-through">{formatCurrency(course.oldPrice)}</span><Badge variant="danger">Save {Math.round((1 - course.price / course.oldPrice) * 100)}%</Badge></>}
               </div>
-              <Button fullWidth size="lg" className="mt-5" onClick={enrolled ? () => navigate(`/learn/${course.id}`) : enroll} rightIcon={enrolled ? <PlayCircle className="h-4 w-4" /> : undefined}>
+              <Button fullWidth size="lg" className="mt-5" onClick={() => enrolled ? navigate(`/learn/${course.id}`) : enroll()} rightIcon={enrolled ? <PlayCircle className="h-4 w-4" /> : undefined}>
                 {enrolled ? 'Go to course' : 'Enroll now'}
               </Button>
               <Button variant="outline" fullWidth className="mt-2" leftIcon={<Heart className="h-4 w-4" />} onClick={() => success('Added to wishlist', `${course.title} saved for later.`)}>Add to wishlist</Button>

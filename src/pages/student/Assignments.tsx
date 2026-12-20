@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ClipboardList, CalendarDays, Clock, CheckCircle2, AlertCircle, Send, Eye, Trophy } from '@/components/icons';
-import { useAssignments, useCourses } from '@/lib/hooks';
+import { useAssignments, useCourses, queryKeys } from '@/lib/hooks';
+import { endpoints } from '@/lib/endpoints';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';
@@ -22,10 +24,23 @@ const statusVariant: Record<AssignmentStatus, 'brand' | 'warning' | 'success' | 
 export default function Assignments() {
   const assignmentsQ = useAssignments();
   const coursesQ = useCourses();
-  const { success } = useNotifications();
+  const { success, error } = useNotifications();
+  const queryClient = useQueryClient();
   const [tab, setTab] = useState('all');
   const [selected, setSelected] = useState<Assignment | null>(null);
   const [submission, setSubmission] = useState('');
+
+  const submitMutation = useMutation({
+    mutationFn: ({ id, content }: { id: string; content: string }) => endpoints.submitAssignment(id, content),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.assignments });
+      success('Assignment submitted', `${selected?.title} was submitted successfully.`);
+      setSelected(null);
+      setSubmission('');
+    },
+    onError: () => error('Could not submit', 'Please try again.'),
+  });
+  const submit = () => { if (selected) submitMutation.mutate({ id: selected.id, content: submission }); };
 
   if (assignmentsQ.isPending || coursesQ.isPending) return <div className="rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"><SkeletonTable /></div>;
   if (assignmentsQ.isError || coursesQ.isError) return <ErrorState onRetry={() => { assignmentsQ.refetch(); coursesQ.refetch(); }} />;
@@ -42,13 +57,6 @@ export default function Assignments() {
     { id: 'graded' as const, label: 'Graded', count: assignments.filter((a) => a.status === 'graded').length },
     { id: 'overdue' as const, label: 'Overdue', count: assignments.filter((a) => a.status === 'overdue').length },
   ].filter((t) => t.id === 'all' || t.count > 0);
-
-  const submit = () => {
-    if (!selected) return;
-    success('Assignment submitted', `${selected.title} was submitted successfully.`);
-    setSelected(null);
-    setSubmission('');
-  };
 
   return (
     <div className="space-y-6">

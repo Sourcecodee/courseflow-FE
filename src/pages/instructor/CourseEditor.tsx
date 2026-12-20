@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Plus, Trash2, GripVertical, Save, Eye, CircleHelp, FileText, PlayCircle, Check, ArrowRight } from '@/components/icons';
 import { useCourse } from '@/lib/hooks';
-import { api } from '@/lib/mockApi';
+import { endpoints } from '@/lib/endpoints';
 import { useNotifications } from '@/context/NotificationContext';
 import { useAuth } from '@/context/AuthContext';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -76,7 +76,7 @@ export default function CourseEditor() {
       lessons: form.curriculum?.reduce((a, s) => a + s.lessons.length, 0) ?? 0,
       updatedAt: new Date().toISOString().slice(0, 10),
     };
-    await api.saveCourse(payload);
+    await endpoints.saveCourse(payload);
     setSaving(false);
     success(status === 'published' ? 'Course published!' : 'Course saved', `${payload.title} has been ${status === 'published' ? 'published' : 'saved'}.`);
     navigate('/instructor/courses');

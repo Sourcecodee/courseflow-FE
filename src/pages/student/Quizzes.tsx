@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { CircleHelp, Clock, ListChecks, Play, Trophy, RotateCcw, CheckCircle2 } from '@/components/icons';
-import { useQuizzes, useCourses } from '@/lib/hooks';
+import { useQuizzes, useCourses, queryKeys } from '@/lib/hooks';
+import { endpoints } from '@/lib/endpoints';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';
@@ -13,8 +15,23 @@ import { Modal } from '@/components/ui/Modal';
 export default function Quizzes() {
   const quizzesQ = useQuizzes();
   const coursesQ = useCourses();
-  const { success } = useNotifications();
+  const { success, error } = useNotifications();
+  const queryClient = useQueryClient();
   const [active, setActive] = useState<string | null>(null);
+
+  const attemptMutation = useMutation({
+    mutationFn: ({ id, answers }: { id: string; answers: string[] }) => endpoints.attemptQuiz(id, answers),
+    onSuccess: (result) => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.quizzes });
+      success('Quiz submitted!', `You scored ${result.score}% (${result.correct}/${result.total} correct).`);
+      setActive(null);
+    },
+    onError: () => error('Could not submit quiz', 'Please try again.'),
+  });
+  const takeQuiz = () => {
+    const answers = Array.from(document.querySelectorAll<HTMLInputElement>('input[type=radio]:checked')).map((input) => input.value);
+    if (selected) attemptMutation.mutate({ id: selected.id, answers });
+  };
 
   if (quizzesQ.isPending || coursesQ.isPending) return <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{[1,2,3].map((i) => <Card key={i} className="h-56 animate-pulse p-6" />)}</div>;
   if (quizzesQ.isError || coursesQ.isError) return <ErrorState onRetry={() => { quizzesQ.refetch(); coursesQ.refetch(); }} />;
@@ -22,11 +39,6 @@ export default function Quizzes() {
   const quizzes = quizzesQ.data ?? [];
   const courses = coursesQ.data ?? [];
   const selected = quizzes.find((q) => q.id === active);
-
-  const takeQuiz = () => {
-    success('Quiz submitted!', `You scored ${85 + Math.floor(Math.random() * 14)}%. Nice work!`);
-    setActive(null);
-  };
 
   return (
     <div className="space-y-6">
