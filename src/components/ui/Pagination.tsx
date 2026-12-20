@@ -1,4 +1,3 @@
-import { ChevronLeft, ChevronRight } from '@/components/icons';
 import { cn } from '@/lib/utils';
 
 interface PaginationProps {
@@ -28,9 +27,9 @@ export function Pagination({ page, totalPages, onPageChange, total, perPage }: P
         <button
           onClick={() => onPageChange(page - 1)}
           disabled={page <= 1}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:hover:bg-slate-800"
+          className="flex h-8 items-center justify-center rounded-lg border border-slate-200 px-2.5 text-xs font-medium text-slate-500 transition hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:hover:bg-slate-800"
         >
-          <ChevronLeft className="h-4 w-4" />
+          Prev
         </button>
         {pages.map((p, i) => (
           <span key={p} className="flex items-center gap-1">
@@ -51,9 +50,9 @@ export function Pagination({ page, totalPages, onPageChange, total, perPage }: P
         <button
           onClick={() => onPageChange(page + 1)}
           disabled={page >= totalPages}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:hover:bg-slate-800"
+          className="flex h-8 items-center justify-center rounded-lg border border-slate-200 px-2.5 text-xs font-medium text-slate-500 transition hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:hover:bg-slate-800"
         >
-          <ChevronRight className="h-4 w-4" />
+          Next
         </button>
       </div>
     </div>

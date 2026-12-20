@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Mail, Lock, User as UserIcon, ArrowRight, AlertCircle } from '@/components/icons';
+import { AlertCircle } from '@/components/icons';
 import { AuthLayout } from './AuthLayout';
 import { Input, Select, Checkbox } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
@@ -53,8 +53,8 @@ export default function Register() {
         </div>
       )}
       <form onSubmit={submit} className="space-y-4">
-        <Input label="Full name" placeholder="Alex Johnson" icon={<UserIcon className="h-4 w-4" />} value={form.name} onChange={(e) => set('name', e.target.value)} autoComplete="name" required />
-        <Input label="Email address" type="email" placeholder="you@example.com" icon={<Mail className="h-4 w-4" />} value={form.email} onChange={(e) => set('email', e.target.value)} autoComplete="email" required />
+        <Input label="Full name" placeholder="Alex Johnson" value={form.name} onChange={(e) => set('name', e.target.value)} autoComplete="name" required />
+        <Input label="Email address" type="email" placeholder="you@example.com" value={form.email} onChange={(e) => set('email', e.target.value)} autoComplete="email" required />
         <Select
           label="I want to"
           value={form.role}
@@ -64,13 +64,13 @@ export default function Register() {
             { value: 'instructor', label: 'Teach as an instructor' },
           ]}
         />
-        <Input label="Password" type="password" placeholder="At least 8 characters, letter + number" icon={<Lock className="h-4 w-4" />} value={form.password} onChange={(e) => set('password', e.target.value)} error={errors.password} autoComplete="new-password" required />
-        <Input label="Confirm password" type="password" placeholder="Re-enter your password" icon={<Lock className="h-4 w-4" />} value={form.confirm} onChange={(e) => set('confirm', e.target.value)} error={errors.confirm} autoComplete="new-password" required />
+        <Input label="Password" type="password" placeholder="At least 8 characters, letter + number" value={form.password} onChange={(e) => set('password', e.target.value)} error={errors.password} autoComplete="new-password" required />
+        <Input label="Confirm password" type="password" placeholder="Re-enter your password" value={form.confirm} onChange={(e) => set('confirm', e.target.value)} error={errors.confirm} autoComplete="new-password" required />
         <div>
           <Checkbox label="I agree to the Terms of Service and Privacy Policy" checked={form.terms} onChange={(e) => set('terms', e.target.checked)} />
           {errors.terms && <p className="mt-1 text-xs text-rose-600">{errors.terms}</p>}
         </div>
-        <Button type="submit" fullWidth size="lg" loading={loading} rightIcon={<ArrowRight className="h-4 w-4" />}>Create account</Button>
+        <Button type="submit" fullWidth size="lg" loading={loading}>Create account</Button>
       </form>
     </AuthLayout>
   );

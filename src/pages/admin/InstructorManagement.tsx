@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search, GraduationCap, Medal, Users, BookOpen, MoreHorizontal, Mail, Eye, UserX, BadgeCheck } from '@/components/icons';
+import { GraduationCap, Medal, Users, BookOpen, MoreHorizontal, Mail, Eye, UserX, BadgeCheck } from '@/components/icons';
 import { useInstructors } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -29,7 +29,7 @@ export default function InstructorManagement() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Instructors" description="Manage and review the educators teaching on CourseFlow." actions={<Input placeholder="Search instructors…" icon={<Search className="h-4 w-4" />} value={query} onChange={(e) => setQuery(e.target.value)} className="w-full sm:w-64" />} />
+      <PageHeader title="Instructors" description="Manage and review the educators teaching on CourseFlow." actions={<Input placeholder="Search instructors…" value={query} onChange={(e) => setQuery(e.target.value)} className="w-full sm:w-64" />} />
 
       <div className="grid gap-4 sm:grid-cols-3">
         <Card className="p-5"><div className="flex items-center justify-between"><div><p className="text-2xl font-semibold text-slate-900 dark:text-white">{instructors.length}</p><p className="text-xs text-slate-500">Active instructors</p></div><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/50 dark:text-brand-400"><GraduationCap className="h-5 w-5" /></span></div></Card>

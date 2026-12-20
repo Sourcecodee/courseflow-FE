@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Plus, Trash2, GripVertical, Save, Eye, CircleHelp, FileText, PlayCircle, Check, ArrowRight } from '@/components/icons';
+import { Plus, Trash2, GripVertical, Save, Eye, CircleHelp, FileText, PlayCircle, Check } from '@/components/icons';
 import { useCourse } from '@/lib/hooks';
 import { endpoints } from '@/lib/endpoints';
 import { useNotifications } from '@/context/NotificationContext';
@@ -84,7 +84,7 @@ export default function CourseEditor() {
 
   return (
     <div className="space-y-6">
-      <button onClick={() => navigate(-1)} className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-800 dark:text-slate-400"><ArrowLeft className="h-4 w-4" /> Back to courses</button>
+      <button onClick={() => navigate(-1)} className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-800 dark:text-slate-400">Back to courses</button>
       <PageHeader
         title={isEdit ? 'Edit course' : 'Create a new course'}
         description="Build something your students will love. You can save a draft and come back anytime."
@@ -208,7 +208,7 @@ export default function CourseEditor() {
 
       <div className="flex justify-end gap-2 border-t border-slate-200 pt-6 dark:border-slate-800">
         <Button variant="outline" onClick={() => save('draft')} loading={saving}>Save draft</Button>
-        <Button onClick={() => save('published')} loading={saving} rightIcon={<ArrowRight className="h-4 w-4" />}>Publish course</Button>
+        <Button onClick={() => save('published')} loading={saving}>Publish course</Button>
       </div>
     </div>
   );

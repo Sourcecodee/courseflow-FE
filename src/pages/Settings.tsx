@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { User, Bell, Palette, Shield, Trash2, Sun, Moon, Monitor, Mail, Lock, KeyRound, Check, Camera } from '@/components/icons';
+import { User, Bell, Palette, Shield, Trash2, Sun, Moon, Monitor, Check, Camera } from '@/components/icons';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { useNotifications } from '@/context/NotificationContext';
@@ -58,7 +58,7 @@ export default function Settings() {
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Input label="Full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-                  <Input label="Email address" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} icon={<Mail className="h-4 w-4" />} />
+                  <Input label="Email address" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
                 </div>
                 <Input label="Headline" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="e.g. Lifelong learner" />
                 <Textarea label="Bio" rows={4} value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} placeholder="Tell us a little about yourself…" />
@@ -126,9 +126,9 @@ export default function Settings() {
           <Card>
             <CardHeader><CardTitle>Change password</CardTitle><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Use a strong password you haven't used elsewhere.</p></CardHeader>
             <CardContent className="max-w-lg space-y-4">
-              <Input label="Current password" type="password" icon={<Lock className="h-4 w-4" />} placeholder="Enter current password" />
-              <Input label="New password" type="password" icon={<KeyRound className="h-4 w-4" />} placeholder="At least 8 characters" />
-              <Input label="Confirm new password" type="password" icon={<KeyRound className="h-4 w-4" />} placeholder="Re-enter new password" />
+              <Input label="Current password" type="password" placeholder="Enter current password" />
+              <Input label="New password" type="password" placeholder="At least 8 characters" />
+              <Input label="Confirm new password" type="password" placeholder="Re-enter new password" />
               <Button onClick={() => success('Password changed', 'Your password has been updated successfully.')}>Update password</Button>
             </CardContent>
           </Card>

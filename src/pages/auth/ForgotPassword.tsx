@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, ArrowLeft, CheckCircle2, Send, AlertCircle, Copy } from '@/components/icons';
+import { CheckCircle2, Send, AlertCircle, Copy } from '@/components/icons';
 import { AuthLayout } from './AuthLayout';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
@@ -54,14 +54,14 @@ export default function ForgotPassword() {
   }
 
   return (
-    <AuthLayout title="Forgot your password?" subtitle="Enter your email and we'll send you a reset link." footer={<Link to="/login" className="inline-flex items-center gap-1.5 font-medium text-brand-600 dark:text-brand-400"><ArrowLeft className="h-3.5 w-3.5" /> Back to sign in</Link>}>
+    <AuthLayout title="Forgot your password?" subtitle="Enter your email and we'll send you a reset link." footer={<Link to="/login" className="inline-flex items-center gap-1.5 font-medium text-brand-600 dark:text-brand-400">Back to sign in</Link>}>
       {error && (
         <div className="mb-5 flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /><span>{error}</span>
         </div>
       )}
       <form onSubmit={submit} className="space-y-5">
-        <Input label="Email address" type="email" placeholder="you@example.com" icon={<Mail className="h-4 w-4" />} value={email} onChange={(e) => setEmail(e.target.value)} required />
+        <Input label="Email address" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
         <Button type="submit" fullWidth size="lg" loading={loading} rightIcon={<Send className="h-4 w-4" />}>Send reset link</Button>
       </form>
     </AuthLayout>

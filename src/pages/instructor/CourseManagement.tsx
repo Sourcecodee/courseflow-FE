@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Plus, Search, Pencil, Trash2, Eye, MoreHorizontal, BookOpen, Users, CheckCircle2 } from '@/components/icons';
+import { Plus, Pencil, Trash2, Eye, MoreHorizontal, BookOpen, Users, CheckCircle2 } from '@/components/icons';
 import { useCourses } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -54,10 +54,10 @@ export default function CourseManagement() {
       <Card className="overflow-hidden">
         <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
           <Tabs items={[{ id: 'all', label: 'All', count: courses.length }, { id: 'published', label: 'Published', count: courses.filter((c) => c.status === 'published').length }, { id: 'draft', label: 'Drafts', count: courses.filter((c) => c.status === 'draft').length }, { id: 'pending', label: 'In review', count: courses.filter((c) => c.status === 'pending').length }]} active={tab} onChange={(t) => { setTab(t); setPage(1); }} className="border-0" />
-          <Input placeholder="Search courses…" icon={<Search className="h-4 w-4" />} value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} className="w-full sm:w-56" />
+          <Input placeholder="Search courses…" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} className="w-full sm:w-56" />
         </div>
 
-        {filtered.length === 0 ? <div className="p-6"><EmptyState icon={<BookOpen className="h-7 w-7" />} title="No courses found" description="Try changing your filters or create a new course." action={<Link to="/instructor/courses/new"><Button>Create course</Button></Link>} /></div> : (
+        {filtered.length === 0 ? <div className="p-6"><EmptyState title="No courses found" description="Try changing your filters or create a new course." action={<Link to="/instructor/courses/new"><Button>Create course</Button></Link>} /></div> : (
           <>
             <Table>
               <THead><Th>Course</Th><Th>Status</Th><Th>Students</Th><Th>Price</Th><Th>Updated</Th><Th /></THead>

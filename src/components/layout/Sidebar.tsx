@@ -1,5 +1,5 @@
 import { NavLink, Link } from 'react-router-dom';
-import { GraduationCap, Sparkles, LogOut, ChevronRight, Plus } from '@/components/icons';
+import { GraduationCap, LogOut, Plus } from '@/components/icons';
 import type { Role } from '@/types';
 import { navigation, roleLabels } from '@/lib/navigation';
 import { navIcons } from '@/lib/navIcons';
@@ -75,15 +75,12 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
 
       <div className="m-4 rounded-xl bg-brand-50 p-4 dark:bg-brand-950/50">
-        <div className="flex items-center gap-2 text-brand-700 dark:text-brand-300">
-          <Sparkles className="h-4 w-4" />
-          <span className="text-xs font-semibold">Pro tip</span>
-        </div>
+        <p className="text-xs font-semibold text-brand-700 dark:text-brand-300">Pro tip</p>
         <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
           Learn a little every day. Consistency beats intensity.
         </p>
-        <Link to="/discover" onClick={onNavigate} className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:gap-2 dark:text-brand-400">
-          Explore courses <ChevronRight className="h-3.5 w-3.5" />
+        <Link to="/discover" onClick={onNavigate} className="mt-3 inline-block text-xs font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 dark:text-brand-400">
+          Browse catalogue
         </Link>
       </div>
 

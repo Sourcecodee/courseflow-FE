@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Lock, AlertCircle, CheckCircle2 } from '@/components/icons';
+import { AlertCircle, CheckCircle2 } from '@/components/icons';
 import { AuthLayout } from './AuthLayout';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
@@ -45,8 +45,8 @@ export default function ResetPassword() {
         </div>
       )}
       <form onSubmit={submit} className="space-y-5">
-        <Input label="New password" type="password" placeholder="At least 8 characters, letter + number" icon={<Lock className="h-4 w-4" />} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" required />
-        <Input label="Confirm new password" type="password" placeholder="Re-enter your password" icon={<Lock className="h-4 w-4" />} value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" required />
+        <Input label="New password" type="password" placeholder="At least 8 characters, letter + number" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" required />
+        <Input label="Confirm new password" type="password" placeholder="Re-enter your password" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" required />
         <div className="flex items-start gap-2 rounded-lg bg-slate-50 p-3 text-xs text-slate-500 dark:bg-slate-900 dark:text-slate-400">
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
           Use 8+ characters with at least one letter and one number.

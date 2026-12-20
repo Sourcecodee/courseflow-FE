@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, Clock, ClipboardList, Award, ArrowRight, PlayCircle, ChevronRight, CalendarDays } from '@/components/icons';
+import { PlayCircle, CalendarDays } from '@/components/icons';
 import { useAuth } from '@/context/AuthContext';
 import { useCourses, useEnrollments, useAssignments, useCertificates } from '@/lib/hooks';
 import { StatCard } from '@/components/ui/StatCard';
@@ -67,17 +67,17 @@ export default function StudentDashboard() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Courses enrolled" value={String(enrollments.length)} icon={<BookOpen className="h-5 w-5" />} trend={12} trendLabel="vs last month" accent="brand" />
-        <StatCard label="Average progress" value={`${avgProgress}%`} icon={<Clock className="h-5 w-5" />} trend={5} trendLabel="Steady improvement" accent="sky" />
-        <StatCard label="Assignments due" value={String(pending.length)} icon={<ClipboardList className="h-5 w-5" />} trendLabel="This week" accent="amber" />
-        <StatCard label="Certificates earned" value={String(certificatesQ.data?.length ?? 0)} icon={<Award className="h-5 w-5" />} trend={50} trendLabel="Keep it up!" accent="emerald" />
+        <StatCard label="Courses enrolled" value={String(enrollments.length)} note="vs last month" accent="brand" />
+        <StatCard label="Average progress" value={`${avgProgress}%`} note="Steady improvement" accent="sky" />
+        <StatCard label="Assignments due" value={String(pending.length)} note="This week" accent="amber" />
+        <StatCard label="Certificates earned" value={String(certificatesQ.data?.length ?? 0)} note="Keep it up!" accent="emerald" />
       </div>
 
       <section>
         <SectionHeading
           title="Continue learning"
           description="Pick up right where you left off"
-          action={<Link to="/my-learning" className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:gap-2 dark:text-brand-400">View all <ArrowRight className="h-4 w-4" /></Link>}
+          action={<Link to="/my-learning" className="text-sm font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 dark:text-brand-400">All courses</Link>}
         />
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {enrolledCourses.slice(0, 3).map(({ enrollment, course }) => <ContinueCard key={enrollment.id} enrollment={enrollment} course={course} />)}
@@ -103,7 +103,6 @@ export default function StudentDashboard() {
                   <p className="truncate text-sm font-medium text-slate-800 dark:text-white">{a.title}</p>
                   <p className="text-xs text-slate-400">Due {formatDate(a.dueDate, { month: 'short', day: 'numeric' })}</p>
                 </div>
-                <ChevronRight className="mt-1 h-4 w-4 text-slate-300" />
               </Link>
             ))}
             {pending.length === 0 && <p className="py-8 text-center text-sm text-slate-400">All caught up</p>}
@@ -112,7 +111,7 @@ export default function StudentDashboard() {
       </div>
 
       <section>
-        <SectionHeading title="Recommended for you" description="Handpicked based on your interests" action={<Link to="/discover" className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 dark:text-brand-400">Explore all <ArrowRight className="h-4 w-4" /></Link>} />
+        <SectionHeading title="Recommended for you" description="Handpicked based on your interests" action={<Link to="/discover" className="text-sm font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 dark:text-brand-400">Browse catalogue</Link>} />
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {recommended.map((c) => <CourseCard key={c.id} course={c} />)}
         </div>

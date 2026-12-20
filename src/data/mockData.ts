@@ -276,7 +276,7 @@ export const courses: Course[] = [
     lessons: 44,
     duration: '11h 45m',
     gradient: '#EFA85C',
-    icon: 'sparkles',
+    icon: 'palette',
     tags: ['Branding', 'Typography', 'Design Systems'],
     instructor: instructors[4],
     updatedAt: '2025-01-22',

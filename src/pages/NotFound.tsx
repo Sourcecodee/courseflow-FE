@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Compass, ArrowLeft } from '@/components/icons';
+import { Compass } from '@/components/icons';
 import { Button } from '@/components/ui/Button';
 
 export default function NotFound() {
@@ -9,7 +9,7 @@ export default function NotFound() {
       <p className="mt-6 text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">404 · Page not found</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">Lost your way?</h1>
       <p className="mt-2 max-w-md text-sm text-slate-500 dark:text-slate-400">We couldn't find the page you're looking for. It may have moved or doesn't exist.</p>
-      <Link to="/dashboard" className="mt-6"><Button leftIcon={<ArrowLeft className="h-4 w-4" />}>Back to dashboard</Button></Link>
+      <Link to="/dashboard" className="mt-6"><Button>Dashboard home</Button></Link>
     </div>
   );
 }

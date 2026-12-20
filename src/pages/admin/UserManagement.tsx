@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, MoreHorizontal, UserX, UserCheck, Mail, Shield, Users, Download, Eye } from '@/components/icons';
+import { MoreHorizontal, UserX, UserCheck, Mail, Shield, Users, Download, Eye } from '@/components/icons';
 import { useUsers } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -56,7 +56,7 @@ export default function UserManagement() {
       <Card className="overflow-hidden">
         <div className="flex flex-col gap-3 p-4 lg:flex-row lg:items-center lg:justify-between">
           <Tabs items={[{ id: 'all', label: 'All', count: users.length }, { id: 'active', label: 'Active', count: users.filter((u) => u.status === 'active').length }, { id: 'suspended', label: 'Suspended', count: users.filter((u) => u.status === 'suspended').length }]} active={tab} onChange={(t) => { setTab(t); setPage(1); }} className="border-0" />
-          <div className="flex gap-2"><Input placeholder="Search users…" icon={<Search className="h-4 w-4" />} value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} className="w-full sm:w-56" /><div className="w-36"><Select value={role} onChange={(e) => setRole(e.target.value)} options={[{ value: 'all', label: 'All roles' }, { value: 'student', label: 'Students' }, { value: 'instructor', label: 'Instructors' }, { value: 'admin', label: 'Admins' }]} /></div></div>
+          <div className="flex gap-2"><Input placeholder="Search users…" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} className="w-full sm:w-56" /><div className="w-36"><Select value={role} onChange={(e) => setRole(e.target.value)} options={[{ value: 'all', label: 'All roles' }, { value: 'student', label: 'Students' }, { value: 'instructor', label: 'Instructors' }, { value: 'admin', label: 'Admins' }]} /></div></div>
         </div>
         <Table>
           <THead><Th>User</Th><Th>Role</Th><Th>Status</Th><Th>Joined</Th><Th /></THead>

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, Mail, MoreHorizontal, UserCheck, UserX, Users, GraduationCap, Download, Eye } from '@/components/icons';
+import { Mail, MoreHorizontal, UserCheck, UserX, Users, GraduationCap, Download, Eye } from '@/components/icons';
 import { useUsers, useCourses } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -44,7 +44,7 @@ export default function InstructorStudents() {
       </div>
 
       <Card className="overflow-hidden">
-        <div className="p-4"><Input placeholder="Search students by name or email…" icon={<Search className="h-4 w-4" />} value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} className="max-w-sm" /></div>
+        <div className="p-4"><Input placeholder="Search students by name or email…" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} className="max-w-sm" /></div>
         <Table>
           <THead><Th>Student</Th><Th>Status</Th><Th>Courses</Th><Th>Progress</Th><Th>Joined</Th><Th /></THead>
           <TBody>

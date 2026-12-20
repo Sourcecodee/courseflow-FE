@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Bell, Menu, Moon, Search, Sun, LogOut, User as UserIcon, Settings, ChevronDown } from '@/components/icons';
+import { Bell, Menu, Moon, Search, Sun, LogOut, User as UserIcon, Settings } from '@/components/icons';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { Avatar } from '@/components/ui/Avatar';
@@ -75,7 +75,6 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
             <button className="flex items-center gap-2 rounded-lg p-1 pr-2 transition hover:bg-slate-100 dark:hover:bg-slate-800">
               <Avatar name={user.name} color={user.avatarColor} size="sm" />
               <span className="hidden text-sm font-medium text-slate-700 sm:block dark:text-slate-200">{user.name.split(' ')[0]}</span>
-              <ChevronDown className="hidden h-3.5 w-3.5 text-slate-400 sm:block" />
             </button>
           }
           items={[

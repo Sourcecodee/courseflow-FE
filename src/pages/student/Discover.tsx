@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, Grid2X2, List, X, Sparkles } from '@/components/icons';
+import { Search, SlidersHorizontal, Grid2X2, List, X, BookOpen } from '@/components/icons';
 import { useCourses } from '@/lib/hooks';
 import { categories } from '@/data/mockData';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -65,7 +65,7 @@ export default function Discover() {
       <PageHeader
         title="Discover courses"
         description="Explore thousands of courses taught by industry experts."
-        actions={<Badge variant="brand" className="px-3 py-1.5"><Sparkles className="h-3.5 w-3.5" /> {courses.length} courses available</Badge>}
+        actions={<Badge variant="brand" className="px-3 py-1.5"><BookOpen className="h-3.5 w-3.5" /> {courses.length} courses available</Badge>}
       />
 
       {/* Search & toolbar */}
@@ -115,7 +115,7 @@ export default function Discover() {
       ) : isError ? (
         <ErrorState onRetry={refetch} />
       ) : filtered.length === 0 ? (
-        <EmptyState icon={<Search className="h-7 w-7" />} title="No courses found" description="Try adjusting your search or filters to find what you're looking for." action={<Button variant="outline" onClick={clearFilters}>Clear all filters</Button>} />
+        <EmptyState title="No courses found" description="Try adjusting your search or filters to find what you're looking for." action={<Button variant="outline" onClick={clearFilters}>Clear all filters</Button>} />
       ) : (
         <>
           <div className={view === 'grid' ? 'grid gap-5 sm:grid-cols-2 xl:grid-cols-3' : 'space-y-4'}>

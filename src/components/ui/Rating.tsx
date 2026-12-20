@@ -1,6 +1,6 @@
 import { formatNumber } from '@/lib/utils';
 
-/** Numeric rating without decorative stars. */
+/** Numeric rating shown as text. */
 export function Rating({ value, count }: { value: number; count?: number }) {
   return (
     <span className="inline-flex items-baseline gap-1.5 text-xs">

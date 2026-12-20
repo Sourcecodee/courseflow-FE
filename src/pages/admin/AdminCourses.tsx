@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, MoreHorizontal, Eye, Check, X, Clock, CheckCircle2 } from '@/components/icons';
+import { MoreHorizontal, Eye, Check, X, Clock, CheckCircle2 } from '@/components/icons';
 import { useCourses } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -55,7 +55,7 @@ export default function AdminCourses() {
       <Card className="overflow-hidden">
         <div className="flex flex-col gap-3 p-4 lg:flex-row lg:items-center lg:justify-between">
           <Tabs items={[{ id: 'all', label: 'All', count: courses.length }, { id: 'published', label: 'Published', count: courses.filter((c) => c.status === 'published').length }, { id: 'pending', label: 'In review', count: courses.filter((c) => c.status === 'pending').length }, { id: 'draft', label: 'Drafts', count: courses.filter((c) => c.status === 'draft').length }]} active={tab} onChange={(t) => { setTab(t); setPage(1); }} className="border-0" />
-          <Input placeholder="Search courses…" icon={<Search className="h-4 w-4" />} value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} className="w-full sm:w-56" />
+          <Input placeholder="Search courses…" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} className="w-full sm:w-56" />
         </div>
         <Table>
           <THead><Th>Course</Th><Th>Instructor</Th><Th>Status</Th><Th>Students</Th><Th>Updated</Th><Th /></THead>

@@ -79,7 +79,7 @@ export function CourseCard({ course, variant = 'grid' }: { course: Course; varia
             <span className="text-lg font-bold text-slate-900 dark:text-white">{formatCurrency(course.price)}</span>
             {course.oldPrice && <span className="text-sm text-slate-400 line-through">{formatCurrency(course.oldPrice)}</span>}
           </div>
-          <span className="text-xs font-medium text-brand-600 dark:text-brand-400">View course →</span>
+          <span className="text-xs font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 dark:text-brand-400">Open course</span>
         </div>
       </div>
     </Link>

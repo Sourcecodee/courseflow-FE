@@ -73,7 +73,6 @@ export const Info = make(<><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5.5
 export const CheckCircle2 = make(<><circle cx="12" cy="12" r="8.5" /><path d="m8.3 12.2 2.6 2.6 4.9-5.4" /></>);
 export const BadgeCheck = make(<><path d="M12 3.2 14 5l2.6-.3.8 2.5 2.2 1.4-.6 2.6.6 2.6-2.2 1.4-.8 2.5-2.6-.3-2 1.8-2-1.8-2.6.3-.8-2.5-2.2-1.4.6-2.6-.6-2.6 2.2-1.4.8-2.5 2.6.3z" /><path d="m9.2 12.2 2 2 3.7-4" /></>);
 export const Loader2 = make(<><path d="M19 12a7 7 0 1 1-7-7" /></>);
-export const Sparkles = make(<><path d="m12 3 1.7 4.6L18.5 9l-4.8 1.4L12 15l-1.7-4.6L5.5 9l4.8-1.4z" /><path d="m18.5 15 .8 2.1 2.2.7-2.2.7-.8 2.1-.8-2.1-2.2-.7 2.2-.7z" /></>);
 export const Trophy = make(<><path d="M7.5 4h9v6a4.5 4.5 0 0 1-9 0z" /><path d="M7.5 6H5v2a3 3 0 0 0 3 3M16.5 6H19v2a3 3 0 0 1-3 3" /><path d="M12 14.5V18M9 20h6M8.5 18h7" /></>);
 export const Award = make(<><circle cx="12" cy="9" r="5.5" /><path d="m8.5 13.5-1.6 7L12 18l5.1 2.5-1.6-7" /><path d="m10.2 9 1.3 1.3 2.5-2.7" /></>);
 export const Medal = make(<><circle cx="12" cy="14" r="5" /><path d="m8.5 9.5-2-6h3l2.5 4M15.5 9.5l2-6h-3L12 7.5" /><path d="m10.5 14 1.2 1.2 2.2-2.4" /></>);

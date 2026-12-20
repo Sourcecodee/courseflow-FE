@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, PlayCircle, Clock, BookOpen, Award, ArrowRight, SlidersHorizontal } from '@/components/icons';
+import { Search, PlayCircle, Clock, BookOpen, Award, SlidersHorizontal } from '@/components/icons';
 import { useCourses, useEnrollments } from '@/lib/hooks';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';
@@ -58,7 +58,7 @@ export default function MyLearning() {
       </div>
 
       {items.length === 0 ? (
-        <EmptyState icon={<BookOpen className="h-7 w-7" />} title="No courses here yet" description={tab === 'in-progress' ? 'Enroll in a course to start learning and track your progress.' : 'Your courses in this category will appear here.'} action={<Link to="/discover"><Button>Find a course</Button></Link>} />
+        <EmptyState title="No courses here yet" description={tab === 'in-progress' ? 'Enroll in a course to start learning and track your progress.' : 'Your courses in this category will appear here.'} action={<Link to="/discover"><Button>Find a course</Button></Link>} />
       ) : (
         <div className="space-y-4">
           {items.map(({ enrollment, course }) => (
@@ -76,7 +76,7 @@ export default function MyLearning() {
               </div>
               <div className="flex shrink-0 flex-row items-center gap-2 sm:flex-col sm:items-end sm:justify-center">
                 <Link to={`/learn/${course.id}`}><Button size="sm" leftIcon={<PlayCircle className="h-4 w-4" />}>{enrollment.progress > 0 ? 'Continue' : 'Start'}</Button></Link>
-                <Link to={`/course/${course.id}`} className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-brand-600 dark:text-slate-400">Course details <ArrowRight className="h-3.5 w-3.5" /></Link>
+                <Link to={`/course/${course.id}`} className="text-xs font-medium text-slate-500 underline decoration-slate-300 underline-offset-4 hover:text-brand-600 dark:text-slate-400">Details</Link>
               </div>
             </Card>
           ))}

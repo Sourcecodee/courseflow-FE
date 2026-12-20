@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, ScrollText, Download, ShieldCheck, Clock, Globe2 } from '@/components/icons';
+import { ScrollText, Download, ShieldCheck, Clock, Globe2 } from '@/components/icons';
 import { useActivityLogs } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -49,7 +49,7 @@ export default function ActivityLogs() {
 
       <Card className="overflow-hidden">
         <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
-          <Input placeholder="Search logs…" icon={<Search className="h-4 w-4" />} value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} className="flex-1" />
+          <Input placeholder="Search logs…" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} className="flex-1" />
           <div className="w-full sm:w-48"><Select value={category} onChange={(e) => { setCategory(e.target.value); setPage(1); }} options={[{ value: 'all', label: 'All categories' }, { value: 'auth', label: 'Authentication' }, { value: 'course', label: 'Courses' }, { value: 'user', label: 'Users' }, { value: 'system', label: 'System' }, { value: 'payment', label: 'Payments' }]} /></div>
         </div>
         <Table>

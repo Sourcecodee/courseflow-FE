@@ -1,4 +1,4 @@
-import { Users, Eye, TrendingUp, Medal, Download, Filter } from '@/components/icons';
+import { Download, Filter } from '@/components/icons';
 import { useCourses } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -31,10 +31,10 @@ export default function InstructorAnalytics() {
       </>} />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Total revenue" value={formatCurrency(revenue)} icon={<TrendingUp className="h-5 w-5" />} trend={24} trendLabel="vs last year" accent="emerald" />
-        <StatCard label="Course views" value={formatNumber(courses.reduce((a, c) => a + c.students * 4, 0))} icon={<Eye className="h-5 w-5" />} trend={16} accent="sky" />
-        <StatCard label="New students" value={formatNumber(courses.reduce((a, c) => a + c.students, 0) / 10)} icon={<Users className="h-5 w-5" />} trend={21} accent="brand" />
-        <StatCard label="Avg. rating" value={(courses.reduce((a, c) => a + c.rating, 0) / Math.max(1, courses.length)).toFixed(2)} icon={<Medal className="h-5 w-5" />} trend={3} accent="amber" />
+        <StatCard label="Total revenue" value={formatCurrency(revenue)} note="vs last year" accent="emerald" />
+        <StatCard label="Course views" value={formatNumber(courses.reduce((a, c) => a + c.students * 4, 0))} accent="sky" />
+        <StatCard label="New students" value={formatNumber(courses.reduce((a, c) => a + c.students, 0) / 10)} accent="brand" />
+        <StatCard label="Avg. rating" value={(courses.reduce((a, c) => a + c.rating, 0) / Math.max(1, courses.length)).toFixed(2)} accent="amber" />
       </div>
 
       <Card>

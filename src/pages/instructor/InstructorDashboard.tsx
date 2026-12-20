@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, Users, DollarSign, Medal, Plus, ArrowRight, Eye, MoreHorizontal, TrendingUp } from '@/components/icons';
+import { BookOpen, Plus, Eye, MoreHorizontal, TrendingUp } from '@/components/icons';
 import { useCourses, useUsers } from '@/lib/hooks';
 import { useAuth } from '@/context/AuthContext';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -41,10 +41,10 @@ export default function InstructorDashboard() {
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Active courses" value={String(courses.length)} icon={<BookOpen className="h-5 w-5" />} trend={8} trendLabel="2 added this month" accent="brand" />
-        <StatCard label="Total students" value={formatNumber(totalStudents)} icon={<Users className="h-5 w-5" />} trend={18} trendLabel="vs last month" accent="sky" />
-        <StatCard label="Est. revenue" value={formatCurrency(revenue)} icon={<DollarSign className="h-5 w-5" />} trend={24} trendLabel="Growing steadily" accent="emerald" />
-        <StatCard label="Average rating" value={avgRating.toFixed(1)} icon={<Medal className="h-5 w-5" />} trendLabel={`${formatNumber(totalReviews)} reviews`} accent="amber" />
+        <StatCard label="Active courses" value={String(courses.length)} note="2 added this month" accent="brand" />
+        <StatCard label="Total students" value={formatNumber(totalStudents)} note="vs last month" accent="sky" />
+        <StatCard label="Est. revenue" value={formatCurrency(revenue)} note="Growing steadily" accent="emerald" />
+        <StatCard label="Average rating" value={avgRating.toFixed(1)} note={`${formatNumber(totalReviews)} reviews`} accent="amber" />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
@@ -62,7 +62,7 @@ export default function InstructorDashboard() {
       </div>
 
       <section>
-        <SectionHeading title="Your top courses" description="Best performers by student count" action={<Link to="/instructor/courses" className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 dark:text-brand-400">Manage all <ArrowRight className="h-4 w-4" /></Link>} />
+        <SectionHeading title="Your top courses" description="Best performers by student count" action={<Link to="/instructor/courses" className="text-sm font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 dark:text-brand-400">Course list</Link>} />
         <Card className="overflow-hidden">
           <Table>
             <THead><Th>Course</Th><Th>Status</Th><Th>Students</Th><Th>Rating</Th><Th>Revenue</Th><Th /></THead>
@@ -88,7 +88,7 @@ export default function InstructorDashboard() {
       </section>
 
       <Card>
-        <CardHeader className="flex-row items-center justify-between"><div><CardTitle>Recent students</CardTitle><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Learners who joined your courses</p></div><Link to="/instructor/students" className="text-sm font-medium text-brand-600 dark:text-brand-400">View all</Link></CardHeader>
+        <CardHeader className="flex-row items-center justify-between"><div><CardTitle>Recent students</CardTitle><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Learners who joined your courses</p></div><Link to="/instructor/students" className="text-sm font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 dark:text-brand-400">Student list</Link></CardHeader>
         <div className="grid gap-3 p-6 sm:grid-cols-2 lg:grid-cols-5">
           {students.map((s) => <div key={s.id} className="flex items-center gap-3 rounded-xl border border-slate-200 p-3 dark:border-slate-800"><Avatar name={s.name} color={s.avatarColor} size="sm" /><div className="min-w-0"><p className="truncate text-sm font-medium text-slate-900 dark:text-white">{s.name}</p><p className="truncate text-xs text-slate-400">{s.email}</p></div></div>)}
         </div>

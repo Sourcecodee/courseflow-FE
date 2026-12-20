@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Clock, Users, BarChart3, Globe2, PlayCircle, Check, ChevronDown, Award, Infinity, Smartphone, BookOpen, FileText, Share2, Heart, Lock } from '@/components/icons';
+import { Clock, Users, BarChart3, Globe2, PlayCircle, Check, Award, Infinity, Smartphone, BookOpen, FileText, Share2, Heart, Lock } from '@/components/icons';
 import { useCourse, useCourses, useEnrollments, queryKeys } from '@/lib/hooks';
 import { endpoints } from '@/lib/endpoints';
 import { useNotifications } from '@/context/NotificationContext';
@@ -59,7 +59,7 @@ export default function CourseDetails() {
 
   return (
     <div className="space-y-6">
-      <button onClick={() => navigate(-1)} className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-800 dark:text-slate-400"><ArrowLeft className="h-4 w-4" /> Back</button>
+      <button onClick={() => navigate(-1)} className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-800 dark:text-slate-400">Back</button>
 
       {/* Hero */}
       <div className="relative overflow-hidden rounded-2xl" style={{ background: course.gradient }}>
@@ -125,7 +125,7 @@ export default function CourseDetails() {
                     <div key={section.id} className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
                       <button onClick={() => setOpenSection(openSection === section.id ? null : section.id)} className="flex w-full items-center justify-between bg-slate-50 px-5 py-4 text-left dark:bg-slate-800/50">
                         <div><p className="font-medium text-slate-900 dark:text-white">{section.title}</p><p className="mt-0.5 text-xs text-slate-400">{section.lessons.length} lessons</p></div>
-                        <ChevronDown className={`h-5 w-5 text-slate-400 transition-transform ${currentOpen === section.id ? 'rotate-180' : ''}`} />
+                        <span className="text-lg text-slate-400">{currentOpen === section.id ? '−' : '+'}</span>
                       </button>
                       {currentOpen === section.id && (
                         <div className="divide-y divide-slate-100 dark:divide-slate-800">

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
-  ArrowLeft, CheckCircle2, Circle, FileText, Download, ChevronLeft, ChevronRight,
+  CheckCircle2, Circle, FileText, Download,
   Clock, MessageSquare, StickyNote, ListVideo, Award, Lock, Check,
 } from '@/components/icons';
 import { useCourse, useLessons, useEnrollments, queryKeys } from '@/lib/hooks';
@@ -74,7 +74,7 @@ export default function Learning() {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <Link to={`/course/${course.id}`} className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-800 dark:text-slate-400"><ArrowLeft className="h-4 w-4" /> Back to course</Link>
+          <Link to={`/course/${course.id}`} className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-800 dark:text-slate-400">Back to course</Link>
           <h1 className="display-title mt-1 truncate text-2xl text-slate-900 dark:text-slate-50">{course.title}</h1>
         </div>
         <div className="flex items-center gap-3">
@@ -115,8 +115,8 @@ export default function Learning() {
               <h2 className="display-title mt-1 text-2xl text-slate-900 dark:text-slate-50">{active?.title}</h2>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Button variant="outline" size="sm" disabled={index <= 0} onClick={prev} leftIcon={<ChevronLeft className="h-4 w-4" />}>Previous</Button>
-              <Button variant="outline" size="sm" disabled={index >= lessons.length - 1} onClick={next} rightIcon={<ChevronRight className="h-4 w-4" />}>Next</Button>
+              <Button variant="outline" size="sm" disabled={index <= 0} onClick={prev}>Previous</Button>
+              <Button variant="outline" size="sm" disabled={index >= lessons.length - 1} onClick={next}>Next</Button>
               <Button
                 size="sm"
                 variant={active?.completed ? 'soft' : 'primary'}
