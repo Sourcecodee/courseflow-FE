@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { GraduationCap, Medal, Users, BookOpen, MoreHorizontal, Mail, Eye, UserX, BadgeCheck } from '@/components/icons';
 import { useInstructors } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
+import { useConfirm } from '@/context/ConfirmContext';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -19,6 +20,7 @@ import type { Instructor } from '@/types';
 export default function InstructorManagement() {
   const { data: instructors = [], isPending, isError, refetch } = useInstructors();
   const { success } = useNotifications();
+  const confirm = useConfirm();
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<Instructor | null>(null);
 
@@ -46,7 +48,7 @@ export default function InstructorManagement() {
                 <Dropdown trigger={<button className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><MoreHorizontal className="h-4 w-4" /></button>} items={[
                   { label: 'View profile', icon: <Eye className="h-4 w-4" />, onClick: () => setSelected(i) },
                   { label: 'Send message', icon: <Mail className="h-4 w-4" />, onClick: () => success('Message sent', `Your message was sent to ${i.name}.`) },
-                  { label: 'Suspend instructor', icon: <UserX className="h-4 w-4" />, danger: true, divider: true, onClick: () => success('Instructor suspended', `${i.name} can no longer access their account.`) },
+                  { label: 'Suspend instructor', icon: <UserX className="h-4 w-4" />, danger: true, divider: true, onClick: async () => { if (await confirm({ title: 'Suspend instructor?', description: `${i.name} will lose access to their instructor account.`, confirmLabel: 'Suspend', variant: 'danger' })) success('Instructor suspended', `${i.name} can no longer access their account.`); } },
                 ]} />
               </div>
               <div className="mt-5 grid grid-cols-3 gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">

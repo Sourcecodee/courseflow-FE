@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
-import { MoreHorizontal, Eye, Check, X, Clock, CheckCircle2 } from '@/components/icons';
+import { MoreHorizontal, Eye, Check, X } from '@/components/icons';
 import { useCourses } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
+import { useConfirm } from '@/context/ConfirmContext';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';
 import { Card } from '@/components/ui/Card';
@@ -21,21 +22,24 @@ import type { Course } from '@/types';
 export default function AdminCourses() {
   const { data: courses = [], isPending, isError, refetch } = useCourses();
   const { success } = useNotifications();
+  const confirm = useConfirm();
   const [query, setQuery] = useState('');
   const [tab, setTab] = useState('all');
   const [selected, setSelected] = useState<Course | null>(null);
-  const [action, setAction] = useState<'approve' | 'reject' | null>(null);
   const [page, setPage] = useState(1);
   const perPage = 7;
 
   const filtered = useMemo(() => courses.filter((c) => c.title.toLowerCase().includes(query.toLowerCase()) && (tab === 'all' || c.status === tab)), [courses, query, tab]);
   const pageData = filtered.slice((page - 1) * perPage, page * perPage);
 
-  const confirm = () => {
-    if (!selected) return;
-    success(action === 'approve' ? 'Course approved' : 'Course rejected', `${selected.title} has been ${action === 'approve' ? 'published' : 'sent back for revision'}.`);
-    setAction(null);
-    setSelected(null);
+  const ask = async (course: Course, action: 'approve' | 'reject') => {
+    const approved = await confirm({
+      title: action === 'approve' ? 'Approve course?' : 'Reject course?',
+      description: action === 'approve' ? `${course.title} will become visible to all students.` : `${course.title} will be returned to the instructor for revision.`,
+      confirmLabel: action === 'approve' ? 'Approve' : 'Reject',
+      variant: action === 'approve' ? 'primary' : 'danger',
+    });
+    if (approved) success(action === 'approve' ? 'Course approved' : 'Course rejected', `${course.title} has been ${action === 'approve' ? 'published' : 'sent back for revision'}.`);
   };
 
   if (isPending) return <div className="rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"><SkeletonTable /></div>;
@@ -70,8 +74,8 @@ export default function AdminCourses() {
                 <Td>
                   <Dropdown trigger={<button className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><MoreHorizontal className="h-4 w-4" /></button>} items={[
                     { label: 'View details', icon: <Eye className="h-4 w-4" />, onClick: () => setSelected(c) },
-                    { label: 'Approve', icon: <Check className="h-4 w-4" />, onClick: () => { setSelected(c); setAction('approve'); } },
-                    { label: 'Reject', icon: <X className="h-4 w-4" />, danger: true, divider: true, onClick: () => { setSelected(c); setAction('reject'); } },
+                    { label: 'Approve', icon: <Check className="h-4 w-4" />, onClick: () => ask(c, 'approve') },
+                    { label: 'Reject', icon: <X className="h-4 w-4" />, danger: true, divider: true, onClick: () => ask(c, 'reject') },
                   ]} />
                 </Td>
               </Tr>
@@ -81,7 +85,7 @@ export default function AdminCourses() {
         <Pagination page={page} totalPages={Math.max(1, Math.ceil(filtered.length / perPage))} onPageChange={setPage} total={filtered.length} perPage={perPage} />
       </Card>
 
-      <Modal open={!!selected && !action} onClose={() => setSelected(null)} title="Course details" footer={<><Button variant="outline" onClick={() => setSelected(null)}>Close</Button>{selected?.status !== 'published' && <Button onClick={() => setAction('approve')} leftIcon={<Check className="h-4 w-4" />}>Approve course</Button>}</>}>
+      <Modal open={!!selected} onClose={() => setSelected(null)} title="Course details" footer={<><Button variant="outline" onClick={() => setSelected(null)}>Close</Button>{selected?.status !== 'published' && <Button onClick={() => { if (selected) ask(selected, 'approve'); setSelected(null); }} leftIcon={<Check className="h-4 w-4" />}>Approve course</Button>}</>}>
         {selected && (
           <div className="space-y-4">
             <CourseThumb course={selected} className="h-40" />
@@ -96,9 +100,6 @@ export default function AdminCourses() {
         )}
       </Modal>
 
-      <Modal open={!!action} onClose={() => setAction(null)} title={action === 'approve' ? 'Approve course?' : 'Reject course?'} description={action === 'approve' ? 'The course will become visible to all students.' : 'The instructor will be notified to make revisions.'} footer={<><Button variant="outline" onClick={() => setAction(null)}>Cancel</Button><Button variant={action === 'approve' ? 'primary' : 'danger'} onClick={confirm}>{action === 'approve' ? 'Approve' : 'Reject'}</Button></>}>
-        <p className="text-sm text-slate-600 dark:text-slate-300">{action === 'approve' ? <><CheckCircle2 className="mb-2 h-8 w-8 text-emerald-500" /> <strong>{selected?.title}</strong> will be published and available to learners immediately.</> : <><Clock className="mb-2 h-8 w-8 text-amber-500" /> <strong>{selected?.title}</strong> will be returned to the instructor with a revision request.</>}</p>
-      </Modal>
 
     </div>
   );

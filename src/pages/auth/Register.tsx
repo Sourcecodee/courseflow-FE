@@ -7,6 +7,8 @@ import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/context/AuthContext';
 import { useNotifications } from '@/context/NotificationContext';
 
+const fieldClass = '!h-9 !text-sm';
+
 export default function Register() {
   const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '', role: 'student' as 'student' | 'instructor', terms: false });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -48,14 +50,15 @@ export default function Register() {
       footer={<>Already have an account? <Link to="/login" className="font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400">Sign in</Link></>}
     >
       {apiError && (
-        <div className="mb-5 flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300">
+        <div className="mb-3 flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /><span>{apiError}</span>
         </div>
       )}
-      <form onSubmit={submit} className="space-y-4">
-        <Input label="Full name" placeholder="Alex Johnson" value={form.name} onChange={(e) => set('name', e.target.value)} autoComplete="name" required />
-        <Input label="Email address" type="email" placeholder="you@example.com" value={form.email} onChange={(e) => set('email', e.target.value)} autoComplete="email" required />
+      <form onSubmit={submit} className="space-y-1.5">
+        <Input className={fieldClass} label="Full name" placeholder="Alex Johnson" value={form.name} onChange={(e) => set('name', e.target.value)} autoComplete="name" required />
+        <Input className={fieldClass} label="Email address" type="email" placeholder="you@example.com" value={form.email} onChange={(e) => set('email', e.target.value)} autoComplete="email" required />
         <Select
+          className={fieldClass}
           label="I want to"
           value={form.role}
           onChange={(e) => set('role', e.target.value)}
@@ -64,13 +67,13 @@ export default function Register() {
             { value: 'instructor', label: 'Teach as an instructor' },
           ]}
         />
-        <Input label="Password" type="password" placeholder="At least 8 characters, letter + number" value={form.password} onChange={(e) => set('password', e.target.value)} error={errors.password} autoComplete="new-password" required />
-        <Input label="Confirm password" type="password" placeholder="Re-enter your password" value={form.confirm} onChange={(e) => set('confirm', e.target.value)} error={errors.confirm} autoComplete="new-password" required />
+        <Input className={fieldClass} label="Password" type="password" placeholder="At least 8 characters, letter + number" value={form.password} onChange={(e) => set('password', e.target.value)} error={errors.password} autoComplete="new-password" required />
+        <Input className={fieldClass} label="Confirm password" type="password" placeholder="Re-enter your password" value={form.confirm} onChange={(e) => set('confirm', e.target.value)} error={errors.confirm} autoComplete="new-password" required />
         <div>
-          <Checkbox label="I agree to the Terms of Service and Privacy Policy" checked={form.terms} onChange={(e) => set('terms', e.target.checked)} />
+          <Checkbox className="!text-xs" label="I agree to the Terms of Service and Privacy Policy" checked={form.terms} onChange={(e) => set('terms', e.target.checked)} />
           {errors.terms && <p className="mt-1 text-xs text-rose-600">{errors.terms}</p>}
         </div>
-        <Button type="submit" fullWidth size="lg" loading={loading}>Create account</Button>
+        <Button type="submit" fullWidth size="md" loading={loading}>Create account</Button>
       </form>
     </AuthLayout>
   );

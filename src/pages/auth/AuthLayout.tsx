@@ -51,11 +51,11 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
             </Link>
           </div>
 
-          <div className="scrollbar-thin mx-auto flex w-full max-w-[340px] min-h-0 flex-1 flex-col justify-center overflow-y-auto">
-            <h1 className="display-title text-[2.15rem] leading-tight text-slate-900 dark:text-slate-50">{title}</h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{subtitle}</p>
-            <div className="mt-8">{children}</div>
-            {footer && <div className="mt-6 text-sm text-slate-500 dark:text-slate-400">{footer}</div>}
+          <div className="scrollbar-thin mx-auto flex w-full max-w-[380px] min-h-0 flex-1 flex-col justify-center overflow-hidden">
+            <h1 className="display-title text-[2rem] leading-tight text-slate-900 dark:text-slate-50">{title}</h1>
+            <p className="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{subtitle}</p>
+            <div className="mt-6">{children}</div>
+            {footer && <div className="mt-3 text-xs text-slate-500 dark:text-slate-400">{footer}</div>}
           </div>
         </div>
       </div>

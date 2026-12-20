@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Plus, Pencil, Trash2, Eye, MoreHorizontal, BookOpen, Users, CheckCircle2 } from '@/components/icons';
 import { useCourses } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
+import { useConfirm } from '@/context/ConfirmContext';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -13,30 +14,24 @@ import { Input } from '@/components/ui/Input';
 import { Tabs } from '@/components/ui/Tabs';
 import { Table, THead, Th, TBody, Tr, Td } from '@/components/ui/Table';
 import { Dropdown } from '@/components/ui/Dropdown';
-import { Modal } from '@/components/ui/Modal';
 import { Pagination } from '@/components/ui/Pagination';
 import { SkeletonTable } from '@/components/ui/Skeleton';
 import { CourseThumb } from '@/components/course/CourseCard';
 import { formatCurrency, formatNumber } from '@/lib/utils';
-import type { Course } from '@/types';
 
 export default function CourseManagement() {
   const { data: courses = [], isPending, isError, refetch } = useCourses();
   const { success } = useNotifications();
+  const confirm = useConfirm();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [tab, setTab] = useState('all');
   const [page, setPage] = useState(1);
-  const [toDelete, setToDelete] = useState<Course | null>(null);
   const perPage = 6;
 
   const filtered = useMemo(() => courses.filter((c) => c.title.toLowerCase().includes(query.toLowerCase()) && (tab === 'all' || c.status === tab)), [courses, query, tab]);
   const pageData = filtered.slice((page - 1) * perPage, page * perPage);
 
-  const remove = () => {
-    success('Course deleted', `${toDelete?.title} has been removed.`);
-    setToDelete(null);
-  };
 
   if (isPending) return <div className="rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"><SkeletonTable /></div>;
   if (isError) return <ErrorState onRetry={refetch} />;
@@ -73,7 +68,7 @@ export default function CourseManagement() {
                       <Dropdown trigger={<button className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><MoreHorizontal className="h-4 w-4" /></button>} items={[
                         { label: 'Preview course', icon: <Eye className="h-4 w-4" />, onClick: () => navigate(`/course/${c.id}`) },
                         { label: 'Edit course', icon: <Pencil className="h-4 w-4" />, onClick: () => navigate(`/instructor/courses/${c.id}/edit`) },
-                        { label: 'Delete', icon: <Trash2 className="h-4 w-4" />, danger: true, divider: true, onClick: () => setToDelete(c) },
+                        { label: 'Delete', icon: <Trash2 className="h-4 w-4" />, danger: true, divider: true, onClick: async () => { if (await confirm({ title: 'Delete course?', description: `${c.title} and all of its lessons and progress will be removed. This cannot be undone.`, confirmLabel: 'Delete', variant: 'danger' })) success('Course deleted', `${c.title} has been removed.`); } },
                       ]} />
                     </Td>
                   </Tr>
@@ -85,9 +80,6 @@ export default function CourseManagement() {
         )}
       </Card>
 
-      <Modal open={!!toDelete} onClose={() => setToDelete(null)} title="Delete course?" description="This action cannot be undone." footer={<><Button variant="outline" onClick={() => setToDelete(null)}>Cancel</Button><Button variant="danger" onClick={remove}>Delete course</Button></>}>
-        <p className="text-sm text-slate-600 dark:text-slate-300">Are you sure you want to delete <strong className="text-slate-900 dark:text-white">{toDelete?.title}</strong>? All lessons, enrolments and progress associated with it will be removed.</p>
-      </Modal>
     </div>
   );
 }

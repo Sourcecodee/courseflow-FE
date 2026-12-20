@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { MoreHorizontal, UserX, UserCheck, Mail, Shield, Users, Download, Eye } from '@/components/icons';
 import { useUsers } from '@/lib/hooks';
 import { useNotifications } from '@/context/NotificationContext';
+import { useConfirm } from '@/context/ConfirmContext';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ErrorState } from '@/components/common/ErrorState';
 import { Card } from '@/components/ui/Card';
@@ -22,6 +23,7 @@ import type { User } from '@/types';
 export default function UserManagement() {
   const { data: users = [], isPending, isError, refetch } = useUsers();
   const { success } = useNotifications();
+  const confirm = useConfirm();
   const [query, setQuery] = useState('');
   const [role, setRole] = useState('all');
   const [tab, setTab] = useState('all');
@@ -35,8 +37,15 @@ export default function UserManagement() {
   }), [users, query, role, tab]);
   const pageData = filtered.slice((page - 1) * perPage, page * perPage);
 
-  const toggleStatus = (u: User) => {
-    success(u.status === 'active' ? 'User suspended' : 'User reactivated', `${u.name}'s account is now ${u.status === 'active' ? 'suspended' : 'active'}.`);
+  const toggleStatus = async (u: User) => {
+    const suspending = u.status === 'active';
+    const ok = await confirm({
+      title: suspending ? 'Suspend user?' : 'Reactivate user?',
+      description: suspending ? `${u.name} will lose access until you reactivate the account.` : `${u.name} will regain access to CourseFlow.`,
+      confirmLabel: suspending ? 'Suspend' : 'Reactivate',
+      variant: suspending ? 'danger' : 'primary',
+    });
+    if (ok) success(suspending ? 'User suspended' : 'User reactivated', `${u.name}'s account is now ${suspending ? 'suspended' : 'active'}.`);
   };
 
   if (isPending) return <div className="rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"><SkeletonTable rows={8} /></div>;

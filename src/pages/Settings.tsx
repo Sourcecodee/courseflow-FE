@@ -3,6 +3,7 @@ import { User, Bell, Palette, Shield, Trash2, Sun, Moon, Monitor, Check, Camera 
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { useNotifications } from '@/context/NotificationContext';
+import { useConfirm } from '@/context/ConfirmContext';
 import { PageHeader } from '@/components/common/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -27,6 +28,7 @@ export default function Settings() {
   const { user, updateProfile } = useAuth();
   const { theme, setTheme } = useTheme();
   const { success } = useNotifications();
+  const confirm = useConfirm();
   const [tab, setTab] = useState('profile');
   const [form, setForm] = useState({ name: user?.name ?? '', email: user?.email ?? '', bio: user?.bio ?? '', title: user?.title ?? '' });
   const [prefs, setPrefs] = useState({ email: true, push: false, weekly: true, marketing: false, progress: true, certificates: true });
@@ -134,7 +136,7 @@ export default function Settings() {
           </Card>
           <Card className="border-rose-200 dark:border-rose-900/50">
             <CardHeader><CardTitle className="text-rose-600 dark:text-rose-400">Danger zone</CardTitle><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">These actions are permanent and cannot be undone.</p></CardHeader>
-            <CardContent><Button variant="danger" leftIcon={<Trash2 className="h-4 w-4" />} onClick={() => success('Request received', 'Account deletion instructions were sent to your email.')}>Delete account</Button></CardContent>
+            <CardContent><Button variant="danger" leftIcon={<Trash2 className="h-4 w-4" />} onClick={async () => { if (await confirm({ title: 'Delete account?', description: 'This will permanently remove your account and all of your learning data. This action cannot be undone.', confirmLabel: 'Delete account', variant: 'danger' })) success('Request received', 'Account deletion instructions were sent to your email.'); }}>Delete account</Button></CardContent>
           </Card>
         </div>
       )}
